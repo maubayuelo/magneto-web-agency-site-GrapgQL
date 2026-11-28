@@ -5,7 +5,7 @@
 - Branch: `feat/phase-5c-rest` · everything unstaged · nothing committed
 
 ## Result
-**Done locally, pending AC-10 (Mauricio's FR-CA / ES approval).** AC-0 to AC-9 pass on the local CMS: the three loads
+**Done locally; AC-10 approved by Mauricio on 2026-11-28 (FR-CA / ES).** AC-0 to AC-9 pass on the local CMS: the three loads
 (by Mauricio) ended with 0-change dry-runs; the GraphQL read-back equals the content files; the AC-8 routes render the
 approved copy at 375/768/1440 with 0 hits on the forbidden list. Open items:
 - **R-12**: plugin gap (local WPML 5.4.0 vs production 4.7.6), to resolve before the production load (§10);
@@ -22,7 +22,7 @@ approved copy at 375/768/1440 with 0 hits on the forbidden list. Open items:
 | AC-7 | ✅ 711 values, 0 mismatches; structure, icons, titles | Evidence → AC-7 |
 | AC-8 | ✅ 27 routes SSR, 12 routes × 3 widths in Chrome | Evidence → AC-8 |
 | AC-9 | ✅ EN changes = planned values only | Evidence → AC-9 |
-| AC-10 | **Mauricio** (FR-CA reader, ES) | — |
+| AC-10 | ✅ Approved by Mauricio, 2026-11-28 | Copy read locally from CMS 2 (with images); no text changes pending. ES privacy terminology: «llamada de consulta», applied in the Notion source; site and repo align after the release (bundle pinned by sha256) |
 | 5c AC-12 step 5 + addendum | ✅ | Evidence → AC-12; `docs/reports/phase-5c-loader.md` addendum |
 
 ## Changes
@@ -368,4 +368,4 @@ Only the final tree was gated. Commits 1 and 2 are independent by construction; 
 ## Time
 Agent: 2026-11-17 one long session (unknown exact); 2026-11-18 about 1.5 h (estimated: off-by-one reconciliation, AC-7,
 gate, AC-8, AC-9, AC-12 step 5, report). Mauricio on 2026-11-18, from the backup timestamps: §7 before 17:47, §8 17:47,
-loads 18:13-18:20 plus read-backs (estimated ≈ 1 h with the follow-up). AC-10 approval: pending.
+loads 18:13-18:20 plus read-backs (estimated ≈ 1 h with the follow-up). AC-10 approval: given 2026-11-28.
