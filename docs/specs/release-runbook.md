@@ -1,9 +1,11 @@
 # Release runbook — production FR/ES posts (Part A), media and rehearsal (Part B), release day (Part C)
 
-- **Status: Approved (rev 0.4, Mauricio + Senior Architect, 2026-11-25, with the five review corrections 3a-3f applied).** Every decision D-R2 … D-R10 is recorded
-  (D-R1 moot). rev 0.3 records the A0 values and classifies four deviations from A0.3 (D1-D4). It changes no batch,
-  gate or order; its one new decision is D-R10 (C-1.1 version levels). **Part A may start:** the first action is §A1
-  step 1.
+- **Status: Draft for review (rev 0.5, 2026-12-01).** rev 0.4 was Approved (Mauricio + Senior Architect,
+  2026-11-25, with the review corrections 3a-3f). rev 0.5 rewrites C-11, C-12 and C-13, adds P-7 and R-16 … R-18,
+  moves the fallback date and records the 12-01 facts. It changes nothing in Part A, §B1 … §B3, C-0 … C-10 or the
+  Expected table. Two decisions are proposed, not taken: **D-R11** (fallback date) and **D-R12** (the staged
+  production path). Until they are approved, rev 0.4 C-11 … C-13 are superseded only as far as the facts go (C-11
+  steps 1-2), and C-12 / C-13 run as **Path F**.
 - **rev 0.4 (2026-11-25)** records the rehearsal result (§B3 PASS, RH-6 0 mismatches), the measured Expected values,
   the C-6 probe exception, Mauricio's G-8 decision (ES ships; Plan B withdrawn), the F-13 Vercel correction and P-2's
   partial close. It changes no batch, gate or order, and nothing in Part A or §B1 … §B3. The review added the GNG-0
@@ -28,8 +30,10 @@
   - B0 Mon 11-23 – Tue 11-24;
   - rehearsal Wed 11-25 – Fri 11-27 (**done 11-25: RH-6 0 mismatches**, rev 0.4);
   - go/no-go Tue 12-01;
+  - **P-7 staged-deployment proof Wed 12-02** (rev 0.5);
   - **release Thu 12-03, EN + FR + ES** (G-8, rev 0.4);
-  - fallback Thu 12-10.
+  - **fallback Sat 12-05** (D-R11, rev 0.5; last possible date Tue 12-08). The site must be live before Mauricio's
+    networking event on Wed 12-09. rev 0.4's fallback Thu 12-10 is no longer valid.
 
 ## Revision
 **rev 0.2 (2026-11-19), Mauricio's decisions and corrections:**
@@ -178,6 +182,34 @@ the brief:
   - **3e** R-15 strengthened with the unexplained 2026-11-19 Production rebuild; an explicit "no Production promote or
     redeploy before C-13" instruction (Order of operations); C-13 step 1 re-reads the Production deployment ID.
   - **3f** Decided: the GA ID is removed from the Vercel Development scope. O-3 closed.
+
+**rev 0.5 (2026-12-01), Vercel promotion path, env facts, host anti-bot, fallback date; Draft for review.**
+Source: Mauricio's brief of 2026-12-01 and Vercel's public documentation, read on 2026-12-01 (F-17). Items:
+- **C-11 step 1, fact corrected.** Production `ENABLED_LOCALES` reads **absent**, not `en` (rev 0.3 / 0.4 F-13 were
+  wrong). Absent builds EN only (`src/i18n/config.ts:16-18`: unset or empty → `['en']`), so the live behaviour at A0.5
+  stands. C-11 now **adds** the variable. It is set at C-11 and **never before C-9** (Order of operations). §C-R0
+  step 2: the restore value is "absent", i.e. delete the variable.
+- **C-11 step 2, "verify" → "set".** `ENABLED_LOCALES` was absent in Preview too. Mauricio set it to `en,fr,es` on
+  2026-11-28 and verified it with a Preview build (F-19). rev 0.4's "Preview is already `en,fr,es`" was false.
+- **C-12 / C-13 rewritten (F-17).** Promoting a Preview deployment rebuilds it with the Production variables, so the
+  build checked at rev 0.4 C-12 was not the build that would go live. New:
+  - **Path S (default once D-R12 is approved and P-7 passes):** a staged production deployment
+    (`vercel deploy --prod --skip-domain`, Production variables, no domain), checked at its generated URL, then
+    promoted by domain reassignment **without a rebuild**. Vercel documents it as available on **all plans**.
+  - **Path F (fallback):** the rev 0.4 Preview check, then promote (rebuild), verify on the live domain within a
+    **15-minute budget**, and Instant Rollback on any failure. Exposure stated in C-13F.
+  - **P-7 (new, Wed 12-02):** proves Path S on this project and plan, with nothing public changing.
+- **R-16 (new): host anti-bot challenge** (F-18; SiteGround ticket 5179514). Also R-17 (Path F exposure) and R-18
+  (Hobby rollback depth).
+- **Fallback date:** Thu 12-10 → **Sat 12-05** (D-R11, proposed; last possible Tue 12-08). Every body reference
+  follows; the revision history keeps 12-10 as written.
+- **F-19 recorded (reported by Mauricio, 2026-12-01):** trilingual Preview build 35/35; `/fr` and `/es` render with
+  the French and Spanish UI chrome; the privacy policy published in FR and ES with effective date 3 December 2026.
+- **Also corrected (facts, repo):** V-8 expects **10** `<loc>`, since the `/packages` PR (#51) merged on 2026-11-25
+  (`src/app/sitemap.xml/route.ts:12` on `origin/master`). P-4 is closed: AC-10 approved 2026-11-28 (commit `14598b1`).
+- New items: F-17 … F-19, A-6, O-4, O-5, P-7, R-16 … R-18, D-R11, D-R12, AC-P7.
+- Unchanged: Part A, §B1 … §B3, the bundle, C-0 … C-10, the Expected table, the window limit, D-R2 … D-R10. No
+  re-rehearsal is needed: nothing here touches the CMS, the loader or the content files.
 
 rev 0.1 (2026-11-19): first draft.
 
@@ -385,7 +417,7 @@ F-1).
 
 **F-13. Vercel.**
 - Promoting a preview deployment rebuilds it with Production env; Instant Rollback does not rebuild (5f spec
-  `:347-349`).
+  `:347-349`). **Confirmed and extended from Vercel's documentation in rev 0.5: F-17.**
 - Env changes need a new build (5f report `:231-240`).
 - rev 0.3 (reported, Mauricio, 2026-11-19): `ENABLED_LOCALES` = `en`; `NEXT_PUBLIC_GA_ID` = `G-N2YZ6SG2WM` for
   Preview only, Production unset until the 12-01 go/no-go. **The Production half was false** (corrected in rev 0.4).
@@ -394,10 +426,14 @@ F-1).
   | Variable | Production | Preview | Development |
   |---|---|---|---|
   | `NEXT_PUBLIC_GA_ID` | **set** | set | set |
-  | `ENABLED_LOCALES` | `en` (reported 11-19; not re-read 11-25) | **`en,fr,es`** | not recorded |
+  | `ENABLED_LOCALES` | ~~`en`~~ **absent** (rev 0.5) | ~~`en,fr,es`~~ **absent until 2026-11-28, then `en,fr,es`** (rev 0.5) | not recorded |
 
   - The GA ID is the same value in all three scopes. C-11 checks that it equals `G-N2YZ6SG2WM`.
-  - Preview `en,fr,es` means the C-12 release preview builds and serves the FR and ES routes.
+  - **rev 0.5 (reported by Mauricio, 2026-12-01): the `ENABLED_LOCALES` row above was wrong in rev 0.3 and rev 0.4.**
+    The variable was absent in **both** scopes. Absent builds EN only (fact, code: `parseEnabledLocales`,
+    `src/i18n/config.ts:16-18`, unset or empty → `['en']`), so everything measured at A0.5 still holds. Preview was set
+    to `en,fr,es` on 2026-11-28 and verified by a Preview build (F-19). **Production is still absent and is set at
+    C-11, never before C-9.** Its restore value (§C-R0) is "absent".
   - **GA is not collecting today (measured):** the promoted build is still `55d4350` (Phase 4), which carries neither
     the tag nor the banner (A0.5 below: 0 matches for `gtag|googletagmanager|consent|privacy choices`). `NEXT_PUBLIC_`
     values are inlined at build time, so the set Production ID has no effect until a post-5f build is promoted (R-15).
@@ -442,7 +478,7 @@ F-1).
   - Neither "BORRADOR" nor "DRAFT" appears in any of them.
   - The live frontend doesn't serve them today (`/privacy-policy` 404, F-13), so the GA text describes the release
     build, not the live one.
-  - **Consequences:** C-10 is a verification when GA is on; an edit is needed only for GA-off or a 12-10 release.
+  - **Consequences:** C-10 is a verification when GA is on; an edit is needed only for GA-off or a fallback-date release (D-R11).
     The published date ties the pages to 12-03 (R-14).
 - D-L checklist: `privacy-route.md:361-395`.
 
@@ -453,6 +489,72 @@ F-1).
 - WPGraphQL mutations require an authenticated user with the matching capability. An unauthenticated request runs as
   the public user: it can only read published content, and every mutation is rejected.
 - The Dev sends no cookie, no `Authorization` header and no application password, so its requests are of that kind.
+
+**F-17. Vercel promotion, staging and rollback on Hobby (rev 0.5; Vercel's public documentation, read 2026-12-01 as
+Markdown; the Architect has no Vercel access, so P-7 confirms it on the account).** Quotes are trimmed.
+- [Promoting Deployments](https://vercel.com/docs/deployments/promoting-a-deployment) (page `last_updated` 2026-06-26)
+  lists three ways to change what the production domain serves:
+  - Instant Rollback: "assigning your domains to an existing deployment, rather than doing a complete rebuild";
+  - "**Promote preview to production** … through a complete rebuild". "You cannot use your preview environment
+    variables in a production deployment";
+  - "**Promote a staged production build** … a production deployment which has never served production traffic … This
+    option won't trigger a rebuild". After Promote: "Vercel will instantly promote the deployment; it doesn't require
+    a rebuild."
+  - States: **Staged** (no domain assigned), **Promoted**, **Current**. "If a deployment has already been promoted in
+    the past, you can't promote it again."
+  - "Promoting or rolling back reassigns your production domains in a background job … a job that has not finished
+    within 3 minutes is treated as stale."
+- [Environments](https://vercel.com/docs/deployments/environments), "Setting up a staging environment": the table row
+  "**Staged production deployment** | You want to verify a build with production configuration before assigning
+  production domains. | **All plans**" (a custom staging environment is Pro and Enterprise only). "Verify the
+  deployment through its generated URL, then promote it … Promotion assigns the production domains without
+  rebuilding." "Staged production deployments use production environment variables."
+- [Deploying from the CLI](https://vercel.com/docs/cli/deploying-from-cli) and [`vercel deploy`](https://vercel.com/docs/cli/deploy):
+  `vercel --prod --skip-domain`. "`--skip-domain` will disable the automatic promotion (aliasing) of the relevant
+  domains to a new production deployment. You can use `vercel promote` to complete the domain-assignment process
+  later." `stdout` is the deployment URL. `--meta KEY=value` adds metadata. "The CLI reads Git metadata from the local
+  checkout"; without it the deployment has no branch association (not needed here: Path S uses Production variables,
+  not branch-specific Preview ones).
+- [`vercel promote`](https://vercel.com/docs/cli/promote) (2026-07-15): promoting a deployment built for Preview "will
+  result in a new production deployment".
+- [Instant Rollback](https://vercel.com/docs/instant-rollback) (2026-07-07): "**Hobby users can roll back to the
+  immediately previous deployment**" (Pro / Enterprise: any eligible one). Eligible = previously aliased to a
+  production domain. A rollback does not rebuild and does not apply changed variables. After a rollback Vercel turns
+  off the auto-assignment of production domains.
+- [Deployment Protection](https://vercel.com/docs/deployment-protection): "Standard Protection … protects all domains
+  except production domains" (all plans), so a staged deployment's generated URL can be protected. Protection Bypass
+  for Automation is "available on all plans" (header `x-vercel-protection-bypass`); Shareable Links are available on
+  all plans, one per Hobby account.
+- **Not documented, so not used:** whether "Promote to Production" of a Preview deployment yields a staged deployment
+  when "Auto-assign Custom Production Domains" is off. Path S therefore uses `--skip-domain`, which acts per deployment
+  and needs no project setting change.
+- **Consequence for this project (fact, repo):** `master` builds as Preview (`WORKFLOW.md` "Release process") and there
+  is no `origin/main` (`git branch -a`, 2026-12-01). So the dashboard route to a staged deployment (a push to the
+  Production Branch with auto-assign off) has no branch to push to without changing the project's Git settings. The
+  CLI route (`--skip-domain`) is the one that needs no setting change.
+
+**F-18. Host anti-bot challenge (reported by Mauricio, 2026-12-01; SiteGround ticket 5179514).**
+- SiteGround's Anti-Bot AI answers requests from Vercel's egress IPs with **HTTP 202 and an HTML challenge page**
+  instead of the GraphQL JSON.
+- Two addresses are whitelisted: **44.204.142.102** (runtime) and **54.152.242.90** (build). SiteGround allows **5 per
+  site**, and the addresses **can change**.
+- What the code does with it (fact): `fetchWPGraphQL` fails to parse the HTML and throws
+  `WP GraphQL returned invalid JSON (status: 202)` (`src/utils/wp-graphql.ts:46-59`). What a page then shows depends on
+  each caller (error state, empty section or `notFound()`); not measured here.
+- At build time a challenged build fails or prerenders pages without CMS data. At runtime, on-demand renders and the
+  60 s revalidations (`wp-graphql.ts:39`) from a non-whitelisted IP fail. Assumption, not measured: a failed
+  revalidation keeps serving the last good page.
+- Mitigation for later: **Option B** (as named in the ticket notes; not described in the repo), **not implemented**,
+  not part of this release. R-16.
+
+**F-19. Verified on 2026-12-01 (reported by Mauricio; the Architect did not re-measure: no Vercel or production
+access).**
+- Preview `ENABLED_LOCALES` = `en,fr,es` since 2026-11-28; it was absent before, as was Production's (F-13).
+- A trilingual Preview build: **35/35**, with `/fr` and `/es` paths. Assumption: "35/35" is Next's
+  `Generating static pages (35/35)` line; C-12 compares against that line.
+- `/fr` and `/es` render with the French and Spanish UI chrome.
+- The privacy policy is published in FR and ES with the effective date **3 December 2026** (consistent with F-14).
+- Production `ENABLED_LOCALES` is still **absent**.
 
 ## Assumptions and open questions
 - **A-1. Closed (fact, A0 2026-11-19).** The production EN IDs are those of F-1: pages 2, 32, 34, 36, 38, 41, 533,
@@ -481,6 +583,13 @@ F-1).
   (F-14).
 - **O-3. Closed (decided by Mauricio, 2026-11-25, review 3f).** `NEXT_PUBLIC_GA_ID` was also set in the Vercel
   **Development** scope (F-13). It is removed from that scope. Nothing in this runbook reads it.
+- **A-6 (rev 0.5).** The documented Path S behaviour (F-17) holds for this project on Hobby: `--skip-domain` produces a
+  Production deployment with no domain, and Promote assigns the domain without a rebuild. P-7 proves the first half;
+  C-13 step 3 (same deployment ID) proves the second on release day.
+- **O-4 (rev 0.5).** The project's Production Branch is not measured. It is not `master` (merges build as Preview), and
+  there is no `origin/main`. Path S doesn't depend on it. P-7 step 1 reads it.
+- **O-5 (rev 0.5).** The project's Deployment Protection level is not measured. C-12 step 6 handles both outcomes;
+  P-7 reads it.
 
 ## Design
 
@@ -496,10 +605,14 @@ Each step starts only after the previous one passes.
      (`load-content.php:186-189`), or would differ from production.
    - **The production content freeze starts at RH-1 and ends at C-14.**
    - **No Production promote or redeploy in Vercel before C-13** (R-15; rev 0.4). The live Production deployment must
-     stay the one recorded at C-0; C-13 step 1 re-reads it.
+     stay the one recorded at C-0; C-13 step 1 re-reads it. **Exception (rev 0.5):** the P-7 proof deployment, which is
+     staged (`--skip-domain`), never promoted, and deleted after P-7.
+   - **Production `ENABLED_LOCALES` stays absent until C-11, and C-11 runs only after C-9** (rev 0.5). Set earlier, any
+     Production build (an unplanned one, or P-7) would build the FR/ES routes before the FR/ES content is loaded.
 6. **§B3 RH-2 … RH-6:** the rehearsal on the copy; the Expected table; the equality read-back.
 7. **GNG-0** (Tue 12-01).
-8. **Part C** (Thu 12-03).
+8. **P-7** (Wed 12-02): the staged-deployment proof; it decides Path S or Path F (rev 0.5).
+9. **Part C** (Thu 12-03).
 
 Any production content or media edit between RH-1 and C-14 invalidates the rehearsal: RH-1 … RH-6 run again before
 Part C.
@@ -1008,7 +1121,7 @@ In the rehearsal shell, the loader is `wp eval-file "$RB/rehearsal/$SHA/scripts/
    - Services and home media by EN-original **file name** (IDs differ from local).
 3. Any difference means **no-go** until it is explained.
 
-**RH-7** Keep the rehearsal site until 12-10, then delete it (it holds production user data).
+**RH-7** Keep the rehearsal site until 12-09 (after the last possible release date, D-R11), then delete it (it holds production user data).
 
 **§B3 result (rev 0.4; RH-6 section of `docs/reports/release-runbook.md`, 2026-11-25): PASS, 0 mismatches.**
 - 762 loaded values = the content files; 969 leaves rehearsal = local (except IDs); FR/ES home 3 / 2; Trépied 3/4/6;
@@ -1026,18 +1139,54 @@ In the rehearsal shell, the loader is `wp eval-file "$RB/rehearsal/$SHA/scripts/
 |---|---|---|---|---|
 | P-1 | rev 0.3 Approved (D-R6 reviewed, IDs filled) | Mauricio + Senior Architect | Thu 11-19 or Fri 11-20 (before Part A) | Status Approved |
 | P-2 | 5f launch ACs on the Preview with `G-N2YZ6SG2WM`; GA Developer-traffic filter **Active** ≥ 36 h before (5f D-F4). **Partly closed (rev 0.4, reported by Mauricio 2026-11-25):** the GA **Internal Traffic** and **Developer Traffic** data filters exist with state **Active**, and the internal-traffic IP rule is published. **Remaining:** the 5f launch ACs AC-L1 / AC-L2 / AC-L3 on the Preview | Mauricio | Sun 11-29 | 5f AC-L1/L2/L3 Preview recorded |
-| P-3 | Privacy (G-1…G-7; G-8 for ES), for every locale to enable: the production Version A text (F-14) confirmed as the final Notion text; the **Version B §5** ready (needed only for GA-off, C-10); for a 12-10 release, the corrected effective and last-updated dates ready (R-14) | Mauricio | Mon 11-30 | texts ready |
-| P-4 | 5c-rest AC-10 (FR-CA / ES approval) closed | Mauricio | Mon 11-30 | recorded in the 5c-rest report |
+| P-3 | Privacy (G-1…G-7; G-8 for ES), for every locale to enable: the production Version A text (F-14) confirmed as the final Notion text; the **Version B §5** ready (needed only for GA-off, C-10); for a fallback-date release (D-R11), the corrected effective and last-updated dates ready (R-14). FR and ES published with 3 December 2026 (F-19) | Mauricio | Mon 11-30 | texts ready |
+| P-4 | 5c-rest AC-10 (FR-CA / ES approval) closed. **Closed (fact, rev 0.5):** approved 2026-11-28, commit `14598b1` | Mauricio | Mon 11-30 | recorded in the 5c-rest report |
 | P-5 | Release deployment: every launch PR merged with its preview checked (WORKFLOW); the `master` deployment ID noted | Mauricio | Mon 11-30 | ID in `notes.md` |
 | P-6 | Dev access for release day (D-R5): a Claude Code allow rule limited to `curl` **POST/GET to `https://cms.magnetomarketing.co/graphql`**, with no cookie, no `Authorization` header and no other production URL. It is added on release day and removed after C-14 | Mauricio | Wed 12-02 | rule text in `notes.md` |
+| P-7 | Staged-deployment proof (rev 0.5, D-R12; procedure below). Decides Path S or Path F for C-12 / C-13 | Mauricio | Wed 12-02 | `$RB/P7-*.txt`; path in `notes.md` |
 
 **Separate PR, not part of this runbook (Mauricio, 2026-11-19):** add `/packages` to the sitemap route's static
 paths.
 - The Dev does it as its own small PR (one entry in `src/app/sitemap.xml/route.ts`, its own spec or brief), with its
   preview checked, merged before P-5 (Mon 11-30).
 - Not merged by P-5 → it moves to Phase 7 and doesn't hold the release.
+- **Merged (fact, rev 0.5):** PR #51, 2026-11-25; `/packages` is in `staticPaths` (`route.ts:12` on `origin/master`).
+  V-8 expects 10 `<loc>`.
 - `/carte` stays out until its route exists (post-launch).
 - Reason: crawlers read the sitemap on day one, and adding the entry later costs a re-crawl delay.
+
+**P-7 Staged-deployment proof (Wed 12-02; Mauricio, ≈ 40 min; D-R12; nothing public changes).** It proves on this
+project and plan what F-17 documents. Run it only after D-R12 is approved; otherwise C-12 / C-13 run as Path F.
+1. Read and record in `notes.md` (no change to any setting):
+   - Settings → **Git** → Production Branch (O-4);
+   - Settings → **Deployment Protection** → the level (O-5);
+   - Settings → **Environments → Production → Branch Tracking** → the "Auto-assign Custom Production Domains" state.
+     Leave it as it is: Path S doesn't need it (`--skip-domain` acts per deployment);
+   - the Current Production deployment ID. It must equal the C-0 baseline (A0.5, commit `55d4350`). Different → R-15:
+     stop and tell the Architect.
+2. CLI, run with `npx` (no install, no `package.json` change):
+   ```bash
+   npx --yes vercel@latest --version     # record the printed version in notes.md as VCLI; C-12 uses exactly this version
+   VCLI=<that version>; npx --yes "vercel@$VCLI" login
+   ```
+3. Run C-12 Path S steps 1-3, with `--meta purpose=p7-proof` in place of `--meta releaseSha=…`. Production
+   `ENABLED_LOCALES` is still absent, so this build is **EN only**. That is expected, and must stay so (C-11 rule).
+4. Checks, all recorded in `$RB/P7-<yyyymmdd-hhmm>.txt`:
+   1. the deployment: Environment **Production**, state **Staged** (not Current), no custom domain;
+   2. the live site unchanged: C-12 step 5 (`/privacy-policy` and `/fr` → `404`) and the Current ID unchanged;
+   3. C-12 step 6 (access), then on `$STAGED`: `/` → `200`, `/privacy-policy` → `200`, `/fr` → `404` (EN-only build);
+   4. its build log: **0** lines with `invalid JSON (status: 202)` (R-16); record the build duration (it feeds the
+      window);
+   5. the deployment's **⋯** menu offers **Promote**. Open the menu, read it, and **close it without clicking**.
+5. **Never promote the proof deployment.** Delete it afterwards (Deployments → ⋯ → Delete), so C-13 can't pick it by
+   mistake. It was never Current, so the Instant Rollback chain is unchanged (R-18).
+6. Result:
+   - all pass → **Path S** on release day. Write it in `notes.md`;
+   - any failure → **Path F**, and tell the Architect;
+   - **4.2 fails (the live site changed):** Instant Rollback at once (§C-R0 step 1), record it, tell the Architect.
+     The C-0 ID must then be re-read;
+   - **4.4 finds a `202`:** the build IP is not whitelisted (R-16). Mauricio contacts SiteGround (ticket 5179514)
+     before release day. This blocks both paths, because every build reads the CMS.
 
 **GNG-0, Tue 12-01:**
 - Part A PASS, §B1 done, B2 merged;
@@ -1046,17 +1195,18 @@ paths.
 - G-8: **decided** (Mauricio, 2026-11-25, rev 0.4). ES ships; `ENABLED_LOCALES` = `en,fr,es`, subject only to the
   ES-only contingency below;
 - 5e in or out (G-4b if in);
-- the effective date holds. The production privacy pages already say **3 December 2026** (F-14). On a 12-10 release,
-  C-10 must correct the dates in all three pages before C-13 (R-14).
+- the effective date holds. The production privacy pages already say **3 December 2026** (F-14, F-19). On a
+  fallback-date release (D-R11), C-10 must correct the dates in all three pages before C-13 (R-14).
 
-Any "no": release moves to Thu 12-10. **No Part C write happens before GNG-0.**
+Any "no": the release moves to the fallback date, **Sat 12-05** (D-R11; last possible Tue 12-08, before the 12-09
+event). **No Part C write happens before GNG-0.**
 
 **GNG-0 ES-only contingency (decided by Mauricio, 2026-11-25; review 3d).** Spanish remains the plan of record.
 - **Condition:** every other GNG-0 input passes, and the **only** blocker is ES: P-3's ES privacy text or P-4's ES copy
   approval.
 - **Then:** the release still goes on **Thu 12-03 with `ENABLED_LOCALES` = `en,fr`**. ES is enabled in a later
   deployment once its inputs close. Mauricio records the contingency and its reason in `notes.md` at GNG-0.
-- **Any non-ES blocker** still moves the whole release to 12-10.
+- **Any non-ES blocker** still moves the whole release to the fallback date (D-R11).
 - What changes on 12-03 if it is invoked: C-11 sets `en,fr` in Production **and Preview** (so C-12 previews what is
   promoted); C-9 still runs (D-R8); in V-2 the 10 `/es` URLs return **404**; V-6 covers EN and FR only.
 - This is a GNG-0 contingency, not a restored Plan B: C-11's default stays `en,fr,es`.
@@ -1215,7 +1365,8 @@ Expected-but-odd states, like the empty third card until C-6, are not "broken". 
 - Start C-3 only when all of these hold:
   - C-0 … C-2 are done;
   - P-3 (privacy texts) and P-5 (release deployment) are ready;
-  - the Vercel env values for C-11 are written down.
+  - the Vercel env values for C-11 are written down;
+  - the C-12 / C-13 path (S or F, from P-7) is written in `notes.md` (rev 0.5).
 - No breaks and no other work during the window.
 - **Expected ≈ 3.5 h. Limit: 5 h from the C-3 Update** (adjustable at GNG-0). If C-13 can't be done within the
   limit, take the abort path.
@@ -1344,7 +1495,7 @@ Rollback: restore `prod-release-fr-…`. EN is unaffected (the probe shows it).
 **C-9 ES load (≈ 20 min; invisible; D-R8).** The same with `lang=es`; Expected C-9 (9 `+ append`). Rollback:
 restore `prod-release-es-…`.
 
-**C-10 Privacy §5: verify; edit only for GA-off or a 12-10 release (≈ 5 min verify; ≈ 15 min with an edit).**
+**C-10 Privacy §5: verify; edit only for GA-off or a fallback-date release (≈ 5 min verify; ≈ 15 min with an edit).**
 The production pages already carry the Version A (GA) §5, dated 3 December 2026 (F-14, A0.4).
 1. Re-run A0.4. Expected for every locale to enable, **GA on, 12-03**: equal to F-14. That is `publish`; the GA §5,
    i.e. the content contains "Privacy choices" / "Choix de confidentialité" / "Opciones de privacidad"; no Version B
@@ -1353,54 +1504,170 @@ The production pages already carry the Version A (GA) §5, dated 3 December 2026
    the **final Notion** text (P-3), and Update once. FR/ES admin edits are allowed here (privacy §6).
    - **GA off (Version B):** replace §5 with the Version B §5. Otherwise the policy describes analytics that
      don't run.
-   - **Release on 12-10:** correct the effective date and the last-updated date in **all three** pages (R-14). They
+   - **Release on the fallback date (D-R11):** correct the effective date and the last-updated date in **all three** pages (R-14). They
      are corrected here, inside the window and after B0, so the content freeze (RH-1 → C-14) holds and an abort's B0
      restore reverts them.
-3. Re-check with step 1, against the edited expectation (Version B §5 and/or the 12-10 dates).
+3. Re-check with step 1, against the edited expectation (Version B §5 and/or the corrected dates).
 
 Effect on the window: with GA on at 12-03, C-10 drops from ≈ 15 to ≈ 5 min. The C-3 → C-13 expectation (≈ 3.5 h) and
-the 5 h limit are unchanged; a GA-off or 12-10 release keeps ≈ 15 min.
+the 5 h limit are unchanged; a GA-off or fallback-date release keeps ≈ 15 min.
 
 | | |
 |---|---|
-| Stop if | the text can't be made right. Then launch as Version B: §5 → Version B (step 2) and **unset** `NEXT_PUBLIC_GA_ID` in Production and Preview at C-11 (it is already set, F-13; 5f §9 `phase-5f-analytics-consent.md:334`). On 12-10, dates that can't be corrected → abort path (§C-R0). |
+| Stop if | the text can't be made right. Then launch as Version B: §5 → Version B (step 2) and **unset** `NEXT_PUBLIC_GA_ID` in Production and Preview at C-11 (it is already set, F-13; 5f §9 `phase-5f-analytics-consent.md:334`). On the fallback date, dates that can't be corrected → abort path (§C-R0). |
 | Rollback | WP revisions. |
 
-**C-11 Vercel env (≈ 10 min).** Settings → Environment Variables. First write the current Production and Preview
-values of `ENABLED_LOCALES` and `NEXT_PUBLIC_GA_ID` in `notes.md`: they are the restore values (§C-R0).
+**C-11 Vercel env (≈ 10 min). Only after C-9 is done (rev 0.5).** Settings → Environment Variables. First write the
+current Production and Preview values of `ENABLED_LOCALES` and `NEXT_PUBLIC_GA_ID` in `notes.md` ("absent" is a
+value): they are the restore values (§C-R0).
+
+Production `ENABLED_LOCALES` is set here and nowhere earlier. Set before C-9, any Production build (an unplanned one,
+R-15, or P-7) would build the FR/ES routes before the FR/ES content is loaded.
 1. **Production:**
-   - `ENABLED_LOCALES` `en` → **`en,fr,es`** (G-8, rev 0.4; no alternative value, unless GNG-0 recorded the ES-only
-     contingency, §B4). If it doesn't read `en` before the
-     change, record it and tell the Architect before continuing;
+   - `ENABLED_LOCALES`: expected **absent** before the change (fact, rev 0.5, F-13; absent builds EN only,
+     `src/i18n/config.ts:16-18`). **Add** it with the value **`en,fr,es`** (G-8; `en,fr` only if GNG-0 recorded the
+     ES-only contingency, §B4). If it is present before the change, with any value, record the value and tell the
+     Architect before continuing: it was set early;
    - `NEXT_PUBLIC_GA_ID`: **verify** that it is set and equals `G-N2YZ6SG2WM` (already set, F-13). No change. Missing or
      different → stop; Mauricio decides the value before C-12;
    - **GA off only** (C-10 "Stop if"): **unset** it. Left set, the build would ship the tag and banner under a Version B
      policy.
-2. **Preview:** verify `ENABLED_LOCALES` = `en,fr,es` (already set, F-13; no change) and the GA ID = the Production
-   value. **GA off only:** unset it here too, so C-12 previews the configuration that will be promoted (5f §9 `:334`).
+2. **Preview: set `ENABLED_LOCALES` = `en,fr,es`** (`en,fr` under the ES-only contingency).
+   - Fact (rev 0.5): it was absent in Preview too. Mauricio set it on 2026-11-28, and a Preview build verified it
+     (35/35 with `/fr` and `/es` paths, F-19). So it should already read `en,fr,es`: then no change. Absent or any
+     other value → set it, and record that it had changed.
+   - The GA ID = the Production value. **GA off only:** unset it here too (5f §9 `:334`).
+   - Path S builds with the Production values only. Preview matters for Path F (C-12F) and for every later preview.
 3. `ALLOW_UNTRANSLATED_LOCALES` is absent in every scope.
 4. "Automatically expose System Environment Variables" is on.
 
-Rollback: restore the `notes.md` values (nothing is built yet).
+Rollback: restore the `notes.md` values. For Production `ENABLED_LOCALES` that means **deleting** the variable
+(absent), not setting `en`. Nothing is built yet.
 
-**C-12 Release preview check (≈ 30 min). Gate G-3.** Preview `ENABLED_LOCALES` is `en,fr,es` (F-13), so this preview
-exercises the FR and ES routes.
+**C-12 / C-13: two paths (rev 0.5, F-17).** Promoting a Preview deployment rebuilds it with the Production variables,
+so rev 0.4's C-12 checked a build that would not be the one going live.
+- **Path S (default; D-R12 approved and P-7 passed):** a staged production deployment, built with the Production
+  variables and no domain, checked at its generated URL, then promoted by domain reassignment **without a rebuild**.
+  The build that goes live is the build that was checked.
+- **Path F (fallback; P-7 failed or not run, or D-R12 rejected):** check a Preview, promote it (a rebuild), check the
+  live site within a **fixed 15-minute budget**, and Instant Rollback on any failure. Its exposure is stated in C-13F.
+
+The path is in `notes.md` before C-3 (window rule). Don't switch from S to F inside the window except where a step
+says so.
+
+**C-12 Path S — staged production deployment (≈ 30-40 min including the build; P-7 measured the build time). Gate
+G-3.**
+1. Variables (in the common-setup terminal):
+   ```bash
+   git -C "$REPO" fetch origin && FESHA=$(git -C "$REPO" rev-parse origin/master); echo "FESHA=$FESHA" | tee -a "$RB/notes.md"
+   VCLI=<the version recorded at P-7>; VD="$RB/vercel-$FESHA"
+   ```
+   `FESHA` must equal the P-5 commit in `notes.md`. Different → **stop** (`master` moved after P-5).
+2. A clean export of that commit, and the link:
+   ```bash
+   mkdir -p "$VD" && git -C "$REPO" archive --format=tar "$FESHA" | tar -x -C "$VD"
+   ls -a "$VD" | grep -xE '\.env|\.env\.local|\.env\.production(\.local)?|\.vercel' && echo "STOP: env file or old link in the export" || echo "export clean"
+   ( cd "$VD" && npx --yes "vercel@$VCLI" link --yes --project magneto-web-agency-site )
+   ```
+   - `git archive` writes tracked files only. `.env.local` is untracked, so it can't be uploaded. The `.vercel` link
+     folder is created in `$VD`, never in the repo.
+   - Expected: `export clean`, and the link names `magneto-web-agency-site` (F-13). Another project → **stop**.
+3. The staged deployment:
+   ```bash
+   ( cd "$VD" && npx --yes "vercel@$VCLI" deploy --prod --skip-domain --meta releaseSha="$FESHA" ) 2> "$RB/C12-deploy.log" | tee "$RB/C12-staged-url.txt"
+   STAGED=$(tail -n 1 "$RB/C12-staged-url.txt"); echo "STAGED=$STAGED"
+   ```
+   `stdout` is the deployment URL (F-17). A non-zero exit or a failed build → **stop**. Nothing public changed: fix,
+   or §C-R.
+4. Vercel → Deployments → that deployment. Expected:
+   - Environment **Production**, state **Staged** (not Current), no custom domain;
+   - Build Logs: `Generating static pages (35/35)` as the Preview (F-19); the prerendered `/en|fr|es/projects/{3 slugs}`
+     and `/…/privacy-policy`; no TODO error; **0** lines with `invalid JSON (status: 202)` (R-16).
+
+   Record the deployment ID in `notes.md`. Another page count → **stop** and explain before G-3 (assumption: the same
+   variables and 3 projects per locale give the same 35).
+5. The live site did not change:
+   ```bash
+   for u in /privacy-policy /fr; do curl -s -o /dev/null -w "%{http_code} $u (live; expected 404)\n" "$SITE$u"; done
+   ```
+   And the Current Production ID still equals C-0. A `200` → the staged deployment went live: **Instant Rollback** now
+   (§C-R0 step 1) and stop.
+6. Access to the generated URL:
+   ```bash
+   curl -s -o /dev/null -w "%{http_code} $STAGED/\n" "$STAGED/"
+   ```
+   - `200`: the URL is public; continue.
+   - `401` / `403`: Deployment Protection covers it (F-17). In the browser, being logged in to Vercel is enough. For
+     `curl`: Settings → Deployment Protection → **Protection Bypass for Automation** → create a secret. Then, in the
+     terminal, `read -rs BYPASS; export BYPASS` (typed; never printed, saved or pasted into a file). Revoke it at V-11.
+   ```bash
+   CH=(); [ -n "${BYPASS:-}" ] && CH=(-H "x-vercel-protection-bypass: $BYPASS")   # every curl on $STAGED adds "${CH[@]}"
+   ```
+7. Second pass ≥ 60 s after Ready (F-15), on `$STAGED`:
+   - V-2: the V-2 loop with `"${CH[@]}"` and `$STAGED` in place of `$SITE`;
+   - V-3 and V-4 on the same pages;
+   - V-5 (browser), V-6, V-9;
+   - V-8 on `$STAGED/sitemap.xml`: 10 `<loc>`, all naming `https://www.magnetomarketing.co` (the canonical host, not the
+     staged one; expected);
+   - 5f AC-L1 / AC-L2 network checks with the Production ID: no analytics host before Accept, no debug marker. Don't
+     count GA Realtime here: V-7 runs on the live domain.
+
+**G-3:** pass → C-13 Path S. Fail → fix, or §C-R. **No promote on a failed check.**
+
+**C-13 Path S — promote without a rebuild (≈ 10 min). ⚠ The release is public.**
+1. **Immediately before promoting:** re-read the Current Production deployment ID in Vercel. It must equal the C-0 ID
+   in `notes.md`. Different → **stop** and tell the Architect: an unplanned Production build ran (R-15), and the C-0
+   Instant Rollback target is in question (R-18).
+2. Deployments → the C-12 deployment → **⋯ → Promote** → confirm. CLI equivalent:
+   `( cd "$VD" && npx --yes "vercel@$VCLI" promote "$STAGED" )`.
+   The dialog must name `www.magnetomarketing.co`. **If it says the deployment will be rebuilt, cancel and stop:** it is
+   not the staged deployment.
+3. Within 3 min (a promotion job is stale after 3 min, F-17): the Production tile's **Current** ID = **the C-12 ID**.
+   - Same ID = no rebuild. That is the check.
+   - A different ID → a rebuild ran → continue as **Path F from C-13F step 3**; the 15-minute budget starts now.
+4. Record the time and the ID. Smoke on `$SITE` (≤ 2 min): `/`, `/fr`, `/es`, `/privacy-policy` → `200`. Any other
+   status → Instant Rollback (§C-R0 step 1).
+
+**Exposure on Path S:** no unchecked build goes public. What C-12 could not check is the production domain itself (DNS,
+the apex 307) and runtime CMS calls from another egress IP (R-16). C-14 covers both.
+
+**C-12F Path F — Preview check (≈ 30 min). Gate G-3.** This is rev 0.4's C-12. Preview `ENABLED_LOCALES` =
+`en,fr,es` (C-11 step 2).
 1. The release `master` deployment (P-5) → **Redeploy** in Preview → Ready. Record the ID.
-2. Build log: no TODO error; prerendered `/en|fr|es/projects/{3 slugs}` and `/…/privacy-policy` per enabled locale.
+2. Build log: no TODO error; `Generating static pages (35/35)` (F-19); prerendered `/en|fr|es/projects/{3 slugs}` and
+   `/…/privacy-policy` per enabled locale; 0 lines with `invalid JSON (status: 202)` (R-16).
 3. On the preview URL, second pass ≥ 60 s: V-2 … V-6 and 5f AC-L2 Preview.
 
-**G-3:** pass → promote. Fail → fix, or §C-R. **No promote on a failed preview.**
+This checks the code with the Preview variables. **It does not check the build that goes live:** C-13F rebuilds it
+(F-17).
 
-**C-13 Promote (≈ 15 min). ⚠ The release is public.**
-1. **Immediately before promoting:** re-read the current Production deployment ID in Vercel. It must equal the C-0
-   ID in `notes.md`. Different → **stop** and tell the Architect: an unplanned Production build ran (R-15), and the
-   C-0 Instant Rollback target is in question.
-2. That deployment → **⋯ → Promote to Production**. Vercel rebuilds it with Production env (F-13).
-3. Ready → record the **new** ID, the commit and the time.
+**G-3:** pass → C-13F. Fail → fix, or §C-R. **No promote on a failed preview.**
+
+**C-13F Path F — promote with a rebuild, verify within 15 minutes (≈ 20-25 min). ⚠ The release is public before it
+is checked.**
+1. **Immediately before promoting:** re-read the Current Production ID; it must equal C-0, else **stop** (R-15).
+2. The C-12F deployment → **⋯ → Promote to Production** → confirm. Vercel rebuilds it with the Production variables.
+   The old frontend stays live while it builds, and a failed build changes nothing public.
+3. **T0 = the moment the new deployment is Current** (the Production tile shows its ID). Record T0 and the ID.
+   **Budget: 15 minutes from T0**, in this order:
+   1. the V-2 loop on `$SITE` (≈ 1 min): 30 × `200`, 3 × `404`;
+   2. V-3 on `/`, `/fr`, `/es`: `curl -s "$SITE$u" | grep -o '<html[^>]*lang="[^"]*"'` → `en` / `fr-CA` / `es`;
+   3. V-4 strings on `/`, `/fr`, `/es` and `/services`;
+   4. the new deployment's build log: `35/35`; 0 lines with `invalid JSON (status: 202)`;
+   5. in the browser, `/`, `/fr` and `/es` at 375 and 1440 px: not broken (the C-3a definition).
+4. **Any failure, or the budget ends before every item passes → Instant Rollback at once** (§C-R0 step 1). On Hobby
+   it reaches only the immediately previous deployment (F-17), so the dialog must show the C-0 ID. Then decide per §C-R
+   / §C-R0.
+5. All pass → C-14 (the full V-checks).
+
+**Exposure on Path F, plainly:** from T0, `www.magnetomarketing.co` serves, in all three locales and with the GA tag and
+banner, a build nobody has looked at. If it is broken, visitors and crawlers see it for up to the 15-minute budget plus
+about 1 minute for the rollback. The build time itself is not exposure: the old site stays live until T0.
 
 ⚠ Public FR/ES and new EN pages; GA collects after Accept.
 
-**C-14 Post-promote verification (≈ 45-60 min). Gate G-4.** On `$SITE`, second pass ≥ 60 s after Ready.
+**C-14 Post-promote verification (≈ 45-60 min). Gate G-4.** On `$SITE`, second pass ≥ 60 s after the promote (Path S)
+or T0 (Path F).
 
 **C-14.1 Hero alt fix (≈ 1 min; first, before the V-checks; not a G-4 box; review 3c).** Attachment 748
 (`magneto-hero-phone-1.png`, the home hero, §B1 M-1) carries "Illustration of a website problem being repaired", the
@@ -1415,7 +1682,9 @@ content edit inside the RH-1 → C-14 freeze.
    ID listed, run step 2 with that ID. A non-empty alt → record it and tell the Architect (don't change it unasked).
 4. Rollback: step 1 with the old text.
 It doesn't block G-4.
-- [ ] **V-1** Production build of the release commit; per-locale prerendered paths in the log; ID recorded (5f AC-L1).
+- [ ] **V-1** The Current Production deployment is the release build; ID recorded (5f AC-L1). **Path S:** its ID = the
+  C-12 staged ID (no rebuild), whose log C-12 step 4 checked. **Path F:** its log shows `35/35`, the per-locale
+  prerendered paths and 0 `invalid JSON (status: 202)`.
 - [ ] **V-2** **200** for `/`, `/fr`, `/es` and, under each prefix, `services`, `packages`, `projects`,
   `about-magneto`, `contact`, `privacy-policy` and the 3 cases (30 URLs). **404** for
   `/esto-no-existe`, `/fr/esto-no-existe`, `/en/services`.
@@ -1444,12 +1713,13 @@ It doesn't block G-4.
 - [ ] **V-6** D-L: privacy §7 items 1-5 (6 if 5e) per enabled locale.
 - [ ] **V-7** 5f AC-L1 / AC-L2 Production (no analytics host before Accept; no debug marker; the visit in Realtime;
   Reject → no collection); AC-L3 iPhone.
-- [ ] **V-8** `/sitemap.xml` lists `/privacy-policy` + 3 project URLs; `/robots.txt` unchanged. Expected count
-  (rev 0.3): 9 `<loc>` without the `/packages` PR (§B4 note), 10 with it. The check is the line above.
+- [ ] **V-8** `/sitemap.xml` lists `/privacy-policy`, `/packages` + 3 project URLs; `/robots.txt` unchanged. Expected
+  count: **10** `<loc>` (rev 0.5: PR #51 merged, §B4 note). The check is the line above.
 - [ ] **V-9** The booking modal opens and closes on `/contact` per locale. **No submission.**
 - [ ] **V-10** `dump prod-release-after-$(date +%Y%m%d-%H%M).sql` + a SiteGround backup `release-after-…`.
-- [ ] **V-11** After V-10 is downloaded and hashed: `sg "rm -f $BK/*.sql"`. Delete the bundle on 12-10. Remove the
-  P-6 allow rule.
+- [ ] **V-11** After V-10 is downloaded and hashed: `sg "rm -f $BK/*.sql"`. Delete the bundle on 12-09. Remove the
+  P-6 allow rule. If C-12 step 6 created a Protection Bypass for Automation secret, revoke it. Delete `$VD` (the
+  export and its `.vercel` link).
 
 **G-4:** every box ticked → done.
 
@@ -1459,14 +1729,19 @@ cancels the release**, and can be chosen at any gate or stop.
 
 **Who decides:**
 - **Mauricio, alone.** The Dev or Architect may recommend no-go (G-2, G-3, G-4 evidence) but never decides.
-- When in doubt inside the window, abort: 12-10 is the planned fallback, not a failure.
+- When in doubt inside the window, abort: the fallback date (Sat 12-05, D-R11) is planned, not a failure.
 
 **The abort, in order** (skip what hasn't happened yet):
 1. **Frontend:**
    - before C-13: do nothing; the old frontend stays promoted;
    - after C-13: Vercel → **Instant Rollback** to the C-0 deployment ID (no rebuild).
-2. **Vercel env:** if C-11 ran, restore the pre-C-11 values written in `notes.md` at C-11. Per F-13 (rev 0.4) these
-   are: Production `ENABLED_LOCALES` = `en`; Preview `en,fr,es`; `NEXT_PUBLIC_GA_ID` set in every scope. So the ID
+   - **Hobby (F-17, R-18):** the dialog offers only the immediately previous deployment. If that is not the C-0 ID
+     (another Production deployment became Current in between), do step 2 first, then Deployments → the C-0
+     deployment → **Redeploy** to Production. That is a rebuild of `55d4350` with the restored variables: minutes,
+     and the rebuilt site is checked with C-1.5 before anything else.
+2. **Vercel env:** if C-11 ran, restore the pre-C-11 values written in `notes.md` at C-11. Per F-13 (rev 0.5) these
+   are: Production `ENABLED_LOCALES` **absent** (restore = delete the variable, not `en`); Preview `en,fr,es` (set
+   2026-11-28; leave it); `NEXT_PUBLIC_GA_ID` set in every scope. So the ID
    stays set (or is set back, if C-11 unset it for GA off); rev 0.3's "unset Production `NEXT_PUBLIC_GA_ID`" restored
    nothing and is removed. A set ID collects nothing while the C-0 build is promoted (F-13).
    - Instant Rollback doesn't read the env, so this is for the next build.
@@ -1474,7 +1749,7 @@ cancels the release**, and can be chosen at any gate or stop.
    - the home, titles and `display_order`;
    - every load;
    - the Services media;
-   - the C-10 privacy edits (Version B §5, the 12-10 dates).
+   - the C-10 privacy edits (Version B §5, the corrected dates).
 
    The Part A posts and the §B1 media are in B0, so they stay (invisible).
 4. **Verify:**
@@ -1483,11 +1758,11 @@ cancels the release**, and can be chosen at any gate or stop.
    - check-translations fr / es equal C-1.3.
 5. **Record and reschedule:**
    - the reason and the times go in `notes.md`;
-   - the release moves to **Thu 12-10**;
+   - the release moves to the fallback date, **Sat 12-05** (D-R11; last possible Tue 12-08);
    - **the privacy dates:** the three production pages say 3 December 2026 (F-14), and B0 still holds that date.
-     On 12-10, C-10 step 2 corrects the effective and last-updated dates in all three pages **before C-13** (R-14);
+     On the fallback date, C-10 step 2 corrects the effective and last-updated dates in all three pages **before C-13** (R-14);
    - **the content freeze continues.** B0 is the RH-1 state if the freeze held (C-1.3), so the rehearsal stays valid
-     for 12-10. Re-run RH only if the cause needs a code or bundle change, or the freeze was broken.
+     for the fallback date. Re-run RH only if the cause needs a code or bundle change, or the freeze was broken.
 
 **What an abort costs, by gate:**
 
@@ -1509,7 +1784,7 @@ the EN experience is broken.
 | Before C-3 | anything | stop | nothing changed |
 | C-3 … C-9 | a stop condition | restore that step's dump, or B0 | live EN back to the dump's state. ⚠ visitors already saw the intermediate EN |
 | C-10 … C-12 | privacy, env or preview fails | fix within the window limit (C-3a), or restore env values; no promote | the live old frontend shows the new EN CMS values. Beyond the limit → abort path (§C-R0) |
-| After C-13 | FR or ES only broken | drop that locale: Production `ENABLED_LOCALES` without it (`en,es` or `en,fr`) → redeploy → promote (minutes). A targeted production fix, not a launch option (Plan B withdrawn, rev 0.4) | ⚠ already-crawled FR/ES URLs return 404 |
+| After C-13 | FR or ES only broken | drop that locale: Production `ENABLED_LOCALES` without it (`en,es` or `en,fr`) → a new staged deployment (C-12 Path S steps 1-5) → promote (C-13 Path S), or Path F if P-7 failed. A targeted production fix, not a launch option (Plan B withdrawn, rev 0.4) | ⚠ already-crawled FR/ES URLs return 404. ⚠ Hobby: after this promote, Instant Rollback reaches only the release deployment, no longer C-0 (R-18) |
 | After C-13 | frontend broken | **Instant Rollback** to the C-0 deployment (no rebuild) | old frontend + new EN CMS values |
 | After C-13 | GA wrong | 5f §9 reverse order: unset the ID → redeploy → verify → §5 to Version B. Then, if hits must go: GA **Admin → Data collection and modification → Data deletion requests** (Editor role; by date range) | ⚠ collected hits stay in GA until deleted. **A deletion request is slow:** Google states a grace period before it starts and a completion time measured in weeks, so check Google's current documentation when you file it. **Law 25:** hits collected without valid consent are a collection the policy didn't announce. Record the facts (dates, scope, request ID) and decide on deletion and any incident-register entry with that in mind; that decision is not the Architect's |
 | After C-13 | content broken in EN | Instant Rollback **and** restore B0 | the full pre-release state; every release-day CMS change is lost |
@@ -1530,7 +1805,7 @@ the EN experience is broken.
 | G-1 | C-1 | read-only preflight |
 | C-3a | after C-3 | the live old frontend is not broken; repeated at G-2; window limit 5 h |
 | G-2 | after C-7 | EN complete |
-| G-3 | C-12 | preview check |
+| G-3 | C-12 | Path S: the staged production deployment at its generated URL; Path F: the Preview (rev 0.5) |
 | G-4 | C-14 | post-promote verification |
 
 #### Post-release list (rev 0.4; not release-day gates)
@@ -1583,6 +1858,9 @@ Anything else is out of scope:
 - [ ] AC-B2-3: the stub-harness integration proof (`writes=0` on a guard abort); `php -l` clean; the completion gate
   passes with lint ≤ 65 / 76.
 - [ ] AC-B2-4: Mauricio's local dry-runs `lang=en|fr|es` → `0 changes (0 appended rows)`.
+- [ ] AC-P7 (rev 0.5): `$RB/P7-*.txt` records the Production Branch, the protection level, `VCLI`, a Staged Production
+  deployment with no domain, the live site unchanged (C-0 ID, `/privacy-policy` and `/fr` 404), 0 `202` lines, and
+  the proof deployment deleted. The path (S or F) is in `notes.md`.
 - [x] AC-B3-1: RH-4's three real-WordPress proofs, as expected. **Met (rev 0.4, review 3a):** in
   `~/Documents/projects/magneto/backups/release/rehearsal/`: `RH-C4-guard-notarget.txt` (no target → abort: `home_url`
   is `magneto-prod-rehearsal.local`, expected `magneto-cms-2.local`) and `RH-C4-guard-production.txt`
@@ -1602,7 +1880,8 @@ Anything else is out of scope:
 - [ ] AC-C2: every loader step = Expected; `all read back ok`; probe unchanged; second dry-run 0 / 0.
 - [ ] AC-C3: C-4 home `3/3 · 2/2`; C-5 `display_order` 10 / 20 / 40 in EN, FR and ES with slugs unchanged; C-7
   `media ok` rows 1 and 5.
-- [ ] AC-C4: V-1 … V-11 ticked; the C-0 and C-13 deployment IDs recorded.
+- [ ] AC-C4: V-1 … V-11 ticked; the C-0 and C-13 deployment IDs recorded. Path S: the C-12 staged ID = the C-13
+  Current ID. Path F: T0 and the end of the 15-minute budget recorded.
 
 ## Decisions
 
@@ -1658,7 +1937,27 @@ Anything else is out of scope:
 - **C-6 probe exception (rev 0.4; Mauricio's brief):** accepted as the measured behaviour of WPML Copy; no loader
   change before the release.
 
-**Open:** none. rev 0.3 was a fill-in (A0 values); its one decision, D-R10, is already taken.
+**Decisions needed (rev 0.5; proposed by the Architect, not decided):**
+- **D-R11 Fallback date.** rev 0.4's Thu 12-10 is invalid: the site must be live before Mauricio's networking event
+  on Wed 12-09.
+  - **(a) Sat 12-05 (recommended).** Two days after 12-03, enough for a CMS restore and a small fix; a Saturday is a
+    natural quiet window; and it leaves **Tue 12-08 as a last attempt** before 12-09. Cost: SiteGround support
+    (R-16) and Mauricio's own availability on a weekend; the content freeze runs two more days.
+  - **(b) Tue 12-08.** More time for a fix, but no attempt left before 12-09: a second failure misses the event.
+  - Both: the privacy pages' 3 December 2026 dates must be corrected at C-10 (R-14); the rehearsal stays valid while
+    the freeze holds (§C-R0 step 5).
+- **D-R12 Path S via the Vercel CLI.** Mauricio runs `npx vercel@<pinned version>` (P-7, C-12, C-13) from an export
+  outside the repo. No `package.json` or lockfile change, so this is not a project dependency in the sense of ADR or
+  hard rule 6; it is a new tool in the release procedure, hence proposed here.
+  - **(a) Path S with the CLI (recommended):** documented for all plans (F-17); the build that goes live is the build
+    checked; no project setting changes. Cost: a Vercel login on the laptop, ≈ 40 min for P-7.
+  - **(b) Change the project's Production Branch to `master` and turn off "Auto-assign Custom Production Domains":**
+    a staged deployment from the dashboard on the next push. Rejected two days out: it changes the release process in
+    `WORKFLOW.md` and needs a push to create the deployment.
+  - **(c) Path F only:** no new tool; accepts the C-13F exposure (≤ 15 min + ≈ 1 min of an unchecked public build,
+    R-17).
+
+**Open:** O-4 and O-5 (P-7 reads both). rev 0.3's D-R10 is taken.
 
 No ADR is needed:
 - no new dependency, routing or data-model change;
@@ -1678,11 +1977,14 @@ No ADR is needed:
 | R-8 | An admin save changes a slug (F-10) | Slug check after every C-5 save; stop condition |
 | R-9 | Media uploaded under the wrong language or renamed | §B1 rules and check; `media ok` at C-4 / C-7 |
 | R-10 | The WPML "moved / copy" prompt on the clone touches the production registration | RH-2 step 4: always "copy"; never register or unregister; STOP if unclear |
-| R-11 | Part A slips past Sun 11-22 | FR first; small batches; re-check the 12-10 trigger |
+| R-11 | Part A slips past Sun 11-22 | FR first; small batches; re-check the fallback trigger (closed: Part A done) |
 | R-12 | B2 or the rehearsal compete with 5e (Mon 11-23 – Tue 11-24) for time | B2 ≈ 2 h; order agreed at P-1 |
 | R-13 | ES privacy or labels not final at GNG-0 | G-8 decided (ES ships, rev 0.4); Plan B withdrawn. If ES is the only GNG-0 blocker → the ES-only contingency (§B4 GNG-0). After C-13 an ES-only fault → drop the locale (§C-R) |
-| R-14 | The production privacy pages already state an effective and last-updated date of 3 December 2026 (F-14). On a 12-10 release the published policy would carry a date earlier than its own release | GNG-0 input; C-10 step 2 corrects the dates in all three pages before C-13; §C-R0 step 5; dates ready in P-3 |
-| R-15 | `NEXT_PUBLIC_GA_ID` is already set in Production (F-13, rev 0.4): any Production build of a post-5f commit before C-13 (an unplanned promote or redeploy) ships the GA tag and banner with `ENABLED_LOCALES` = `en` | **Fact:** on 2026-11-19 a Production build ran that Mauricio did not trigger, rebuilding the Phase 4 commit `55d4350`; its cause was never established (F-13). So: merging doesn't publish (WORKFLOW "Release process"); an explicit **no Production promote or redeploy before C-13** (Order of operations); C-0 records the live deployment ID, and **C-13 step 1 re-reads it immediately before the promote** |
+| R-14 | The production privacy pages already state an effective and last-updated date of 3 December 2026 (F-14). On a fallback-date release (D-R11) the published policy would carry a date earlier than its own release | GNG-0 input; C-10 step 2 corrects the dates in all three pages before C-13; §C-R0 step 5; dates ready in P-3 |
+| R-15 | `NEXT_PUBLIC_GA_ID` is already set in Production (F-13, rev 0.4): any Production build of a post-5f commit before C-13 (an unplanned promote or redeploy) ships the GA tag and banner with `ENABLED_LOCALES` absent (= EN only; rev 0.5) | **Fact:** on 2026-11-19 a Production build ran that Mauricio did not trigger, rebuilding the Phase 4 commit `55d4350`; its cause was never established (F-13). So: merging doesn't publish (WORKFLOW "Release process"); an explicit **no Production promote or redeploy before C-13** (Order of operations); C-0 records the live deployment ID, and **C-13 step 1 re-reads it immediately before the promote** |
+| R-16 | **Host anti-bot challenge** (F-18): SiteGround's Anti-Bot AI answers a Vercel egress IP that is not whitelisted with HTTP 202 and an HTML challenge. Whitelisted: 44.204.142.102 (runtime), 54.152.242.90 (build); limit 5 per site; the addresses can change (ticket 5179514). A build then fails or lacks CMS data; after the release, runtime renders and revalidations fail | Every build log is checked for `invalid JSON (status: 202)` (P-7, C-12 / C-12F, C-13F, V-1); V-2 on the staged URL and on live. Before the promote: stop, and Mauricio asks SiteGround to add the address. After the promote: Instant Rollback if pages fail. Mitigation for later: **Option B, not implemented** |
+| R-17 | Path F: the build that goes live is not the build checked, because promoting a Preview rebuilds it (F-17) | Path S is the default; on Path F the 15-minute budget from T0 and an immediate Instant Rollback; low-traffic hour. Exposure ≤ 15 min + ≈ 1 min of an unchecked public build |
+| R-18 | Hobby Instant Rollback reaches only the immediately previous deployment (F-17). Any extra Production deployment that becomes Current between C-0 and an abort puts C-0 out of reach | The P-7 proof is never promoted and is deleted; C-13 step 1 re-reads the ID; after a locale drop the rollback target is the release deployment; out of reach → §C-R0 step 1 Hobby alternative (env restore, then Redeploy of C-0) |
 
 ## Estimate
 
@@ -1696,6 +1998,8 @@ No ADR is needed:
 | §B3 rehearsal | 2-3 h (Expected table, equality read-back, report) | 2-3 h |
 | §B4 P-2 … P-6 | — | 1.5-2.5 h |
 | Release day C-0 … C-14 | 1.5-2.5 h (G-2 read-back, V-checks) | 4.5-5.5 h (C-3 → C-13 ≈ 3.5 h, limit 5 h) |
+| rev 0.5 (Vercel research, C-11 … C-13, P-7) | 1.5 h | 30 min review |
+| P-7 staged-deployment proof | — | 40 min |
 | Report | 1 h | 15 min |
 | **Total** | **≈ 12.5-17 h** | **≈ 12.5-17 h** |
 
