@@ -22,7 +22,7 @@ CLAUDE.md → AGENTS.md import is active.
 
 ## Current phase
 
-Phase 5 — 2026 content, trilingual (in progress). Launch target 2026-12-03 (fallback 2026-12-10).
+Phase 5 — 2026 content, trilingual (in progress). Launch target 2026-12-03 (fallback 2026-12-05).
 Closed (merged to master, not yet promoted):
 - 5c — FR-CA/ES content loader and local loads: `docs/specs/phase-5c-loader.md` rev 3.1, ADR 0006 am. 3, report `docs/reports/phase-5c-loader.md` (PR #30, 2026-11-09).
 - Q-D1 — FR/ES UI dictionary fill (0 TODO keys): report `docs/reports/i18n-dictionary-fill.md` (PR #33, 2026-11-09).
