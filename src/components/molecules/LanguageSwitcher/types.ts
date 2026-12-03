@@ -8,4 +8,9 @@ export interface LanguageSwitcherProps {
   /** Accessible name of the group. */
   label?: string;
   className?: string;
+  /**
+   * When set, each link gets `?<choiceParam>=<locale>` (carte switcher: `?lang=fr`), so the middleware skips
+   * Accept-Language detection for that URL. Unset → hrefs unchanged (site header).
+   */
+  choiceParam?: string;
 }
