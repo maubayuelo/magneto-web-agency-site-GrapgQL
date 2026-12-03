@@ -258,7 +258,7 @@ export const en = {
     statement: 'Website strategy, design and development for service businesses.',
     chips: {
       languages: 'FR · EN · ES',
-      work: 'Work: Dangel Wellness, Trépied',
+      work: 'See my work ↓',
     },
     saveContact: 'Save my contact',
     offer: {
@@ -289,7 +289,7 @@ export const en = {
       bookCall: 'Book a call',
       emailAction: 'Email',
       phoneDisplay: '514-415-4887',
-      phoneAction: 'Call',
+      phoneAction: 'Text me',
       vcardLabel: 'Save my contact',
       vcardAction: 'vCard',
     },

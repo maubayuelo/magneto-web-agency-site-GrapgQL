@@ -57,7 +57,10 @@ export default async function CartePage({ params }: CartePageProps) {
         <p className="carte__statement">{c.statement}</p>
         <ul className="carte__chips">
           <li className="carte__chip">{c.chips.languages}</li>
-          <li className="carte__chip">{c.chips.work}</li>
+          <li>
+            {/* In-page link (copy v1.3). #work is not a view token: CarteView only reacts to #saved / #ideas. */}
+            <a className="carte__chip carte__chip--link" href="#work">{c.chips.work}</a>
+          </li>
         </ul>
         {/* Step 9: onClick → #saved + carte_vcard_tap (no preventDefault). */}
         <a className="btn btn-primary carte__save" href={vcardPath(locale)}>
@@ -94,7 +97,7 @@ export default async function CartePage({ params }: CartePageProps) {
       )}
 
       {projects.length > 0 && (
-        <section className="carte__section carte__section--work" aria-labelledby="carte-work-title">
+        <section className="carte__section carte__section--work" id="work" aria-labelledby="carte-work-title">
           <div className="carte__work-head">
             <h2 className="carte__section-title" id="carte-work-title">{c.work.heading}</h2>
             <span className="carte__swipe" aria-hidden="true">{c.work.swipeHint}</span>
@@ -142,7 +145,8 @@ export default async function CartePage({ params }: CartePageProps) {
             </a>
           </li>
           <li>
-            <a className="carte__row" href={`tel:${CARTE_CONTACT.phoneE164}`}>
+            {/* sms:, not tel: (copy v1.3). */}
+            <a className="carte__row" href={`sms:${CARTE_CONTACT.phoneE164}`}>
               {c.closing.phoneDisplay}
               <span className="carte__row-action">{c.closing.phoneAction}</span>
             </a>

@@ -1,6 +1,6 @@
 # /carte — copy v1 (draft for O-4)
 
-- **Status:** Draft v1.2, 2026-12-03. Privacy and consent lines are aligned with the approved site copy, FR typography matches the live site, the phone number uses one format, and the newsletter is hidden until phase 5e. Written with Claude, **pending Mauricio's approval** (AC-G4). This file is the source the Dev uses for the `carte.*` dictionary keys. If Mauricio edits copy, he edits this file.
+- **Status:** Draft v1.3, 2026-12-03 (chips.work becomes a link to the WORK section; the phone row opens a text message). v1.2: Privacy and consent lines are aligned with the approved site copy, FR typography matches the live site, the phone number uses one format, and the newsletter is hidden until phase 5e. Written with Claude, **pending Mauricio's approval** (AC-G4). This file is the source the Dev uses for the `carte.*` dictionary keys. If Mauricio edits copy, he edits this file.
 - **Variants:** FR = Québec French (vous) · EN = North American English · ES = neutral Latin American Spanish (tú, like the Magneto ES site).
 - **BUILD / FIX / CARE lines are not here:** they come from the CMS, as on the home page.
 
@@ -20,7 +20,7 @@
 | role | Fondateur de Magneto · Montréal | Founder of Magneto · Montréal | Fundador de Magneto · Montreal |
 | statement | Stratégie, conception et développement de sites web pour les entreprises de services. | Website strategy, design and development for service businesses. | Estrategia, diseño y desarrollo de sitios web para empresas de servicios. |
 | chips.languages | FR · EN · ES | FR · EN · ES | FR · EN · ES |
-| chips.work | Réalisations : Dangel Wellness, Trépied | Work: Dangel Wellness, Trépied | Proyectos: Dangel Wellness, Trépied |
+| chips.work (rendered as an in-page link to the WORK section) | Voir mes réalisations ↓ | See my work ↓ | Ver mis proyectos ↓ |
 | saveContact | Enregistrer mon contact | Save my contact | Guardar mi contacto |
 | offer.eyebrow | Gratuit · 5 jours ouvrables | Free · 5 business days | Gratis · 5 días hábiles |
 | offer.title | 3 idées concrètes pour améliorer votre site. | 3 concrete ideas to improve your website. | 3 ideas concretas para mejorar tu sitio web. |
@@ -41,7 +41,7 @@
 | closing.bookCall | Réserver un appel | Book a call | Reservar una llamada |
 | closing.emailAction | Écrire | Email | Escribir |
 | closing.phoneDisplay | 514-415-4887 | 514-415-4887 | 514-415-4887 |
-| closing.phoneAction | Appeler | Call | Llamar |
+| closing.phoneAction | Texto | Text me | Envíame un mensaje |
 | closing.vcardLabel | Enregistrer mon contact | Save my contact | Guardar mi contacto |
 | closing.vcardAction | vCard | vCard | vCard |
 | footer.copyright | © Magneto | © Magneto | © Magneto |
@@ -83,3 +83,4 @@
 - [x] **Newsletter hidden until phase 5e** (Mauricio, 2026-12-03). Until then: don't render `form.newsletterLabel` or `form.identificationLine` (the identification line belongs to the consent request), and use `form.privacyLine`. From phase 5e: render both and switch to `form.privacyLineWithNewsletter`.
 - [x] **One phone format, `514-415-4887`,** in all three languages (the QA tool treats a space between digit groups as a thousands separator). The `tel:` link is still `+15144154887`.
 - [x] **The `#ideas` view uses the same `confirm.title` as `#saved`.** No new key is added.
+- [x] **v1.3 (Mauricio, 2026-12-03):** the hero's second chip is now a link to the WORK section, not a list of client names. The phone row opens a text message (`sms:`) instead of a call; the vCard keeps the number as a mobile (CELL) number.

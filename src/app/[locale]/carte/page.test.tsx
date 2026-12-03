@@ -128,10 +128,18 @@ describe('Carte page: below the fold (WHAT I DO, WORK, closing card, footer)', (
     const rows = within(closing).getAllByRole('link');
     expect(rows.map((a) => a.getAttribute('href'))).toEqual([
       'mailto:contact@magnetomarketing.co',
-      'tel:+15144154887',
+      'sms:+15144154887',
       `/vcard/mauricio-bayuelo-${locale}.vcf`,
     ]);
     expect(rows[1]).toHaveTextContent(c.closing.phoneDisplay);
+    expect(rows[1]).toHaveTextContent(c.closing.phoneAction);
+    expect(container.querySelector('a[href^="tel:"]')).toBeNull();
+
+    // Hero chip 2 links to the WORK section (copy v1.3).
+    const chipLink = screen.getByRole('link', { name: c.chips.work });
+    expect(chipLink).toHaveAttribute('href', '#work');
+    expect(chipLink.closest('ul')).toHaveClass('carte__chips');
+    expect(container.querySelector('#work')).toBe(list.closest('section'));
     expect(rows[2]).not.toHaveAttribute('download');
     expect(screen.getAllByRole('button', { name: c.bookCall })).toHaveLength(2);
 

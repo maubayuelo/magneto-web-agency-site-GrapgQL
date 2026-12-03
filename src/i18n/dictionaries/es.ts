@@ -257,7 +257,7 @@ export const es: Dictionary = {
     statement: 'Estrategia, diseño y desarrollo de sitios web para empresas de servicios.',
     chips: {
       languages: 'FR · EN · ES',
-      work: 'Proyectos: Dangel Wellness, Trépied',
+      work: 'Ver mis proyectos ↓',
     },
     saveContact: 'Guardar mi contacto',
     offer: {
@@ -288,7 +288,7 @@ export const es: Dictionary = {
       bookCall: 'Reservar una llamada',
       emailAction: 'Escribir',
       phoneDisplay: '514-415-4887',
-      phoneAction: 'Llamar',
+      phoneAction: 'Envíame un mensaje',
       vcardLabel: 'Guardar mi contacto',
       vcardAction: 'vCard',
     },
