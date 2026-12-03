@@ -86,17 +86,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async redirects() {
-    return [
-      {
-        // TEMPORARY — business-card QR. Remove when the real /carte page ships.
-        // Spec: docs/specs/carte-temp-redirect.md
-        source: '/carte',
-        destination: '/?utm_source=business-card&utm_medium=qr&utm_campaign=carte',
-        permanent: false, // 307: must NOT be cached by browsers (see §3)
-      },
-    ];
-  },
   webpack: (config, { dev }) => {
     if (dev) {
       config.watchOptions = {
