@@ -285,3 +285,5 @@ $RECYCLE.BIN/
 *.sql.gz
 /backups/
 /wp-backups/
+.env*
+!.env*.example
