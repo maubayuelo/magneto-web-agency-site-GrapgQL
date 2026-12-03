@@ -15,7 +15,8 @@ const project = (slug: string, title: string, displayOrder: number | null, image
 });
 
 describe('workLineKey', () => {
-  it('maps the 3 case-study slugs; anything else → null', () => {
+  it('maps the case-study slugs (Dangel: new and transition slug); anything else → null', () => {
+    expect(workLineKey('dangel-wellness')).toBe('dangel');
     expect(workLineKey('fashion-company-ecommerce')).toBe('dangel');
     expect(workLineKey('trepied-trepied-ca')).toBe('trepied');
     expect(workLineKey('shamaniccas-ecommerce')).toBe('shamanicca');

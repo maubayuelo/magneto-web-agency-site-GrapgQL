@@ -20,8 +20,10 @@ export function pageMetadata({ title, description }: PageMeta): Metadata {
   };
 }
 
-/** Case-study slugs → `meta.caseStudies` key. Slugs are the same in every language (Dangel keeps its old slug, Q9). */
+/** Case-study slugs → `meta.caseStudies` key. Slugs are the same in every language. */
 export const CASE_STUDY_KEYS = {
+  'dangel-wellness': 'dangel',
+  // Transition only (ADR 0010): caches built before the WP rename still carry the old slug for ~60 s. Remove later.
   'fashion-company-ecommerce': 'dangel',
   'trepied-trepied-ca': 'trepied',
   'shamaniccas-ecommerce': 'shamanicca',

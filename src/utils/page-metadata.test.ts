@@ -76,7 +76,8 @@ describe('case-study generateMetadata', () => {
     });
   }
 
-  it('Dangel keeps its existing slug (Q9)', () => {
+  it('Dangel: new slug, old slug kept for the transition (ADR 0010)', () => {
+    expect(CASE_STUDY_KEYS['dangel-wellness']).toBe('dangel');
     expect(CASE_STUDY_KEYS['fashion-company-ecommerce']).toBe('dangel');
   });
 
