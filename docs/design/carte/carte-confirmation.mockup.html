@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>/fr/carte après le tap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#5B43E6}a:hover{color:#4A33D1}
+input[type=checkbox]{accent-color:#705AF8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: 'DM Sans', sans-serif; color: #171717; display: flex; flex-direction: column">
+  <header style="height: 64px; padding: 0 16px 0 20px; display: flex; align-items: center; justify-content: space-between">
+    <img src="/_blob/ffdbc18bcdf92e4bee63dd97fb1a5bdc" alt="Magneto" style="width: 96px; height: 35px; display: block">
+    <nav aria-label="Langue" style="display: flex; gap: 2px">
+      <a href="#" aria-current="true" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #171717; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; text-decoration-color: #705AF8">FR</a>
+      <a href="#" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #55555F; text-decoration: none">EN</a>
+      <a href="#" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #55555F; text-decoration: none">ES</a>
+    </nav>
+  </header>
+  <div style="padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 14px">
+    <div role="status" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #171717; color: #FFFFFF">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A797FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <p style="margin: 0; font-size: 15px; font-weight: 700">Mon contact est prêt</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #CFCBE3">iPhone : touchez « Créer un contact ». Android : ouvrez le fichier téléchargé.</p>
+      </div>
+    </div>
+    <span style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #5B43E6">GRATUIT · 5 JOURS OUVRABLES</span>
+    <h2 style="margin: -6px 0 0; font-size: 22px; line-height: 1.25; font-weight: 900">Et pendant qu'on y est : 3 idées concrètes pour votre site ?</h2>
+    <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #45454F">Pas encore de site ? Je vous envoie plutôt les éléments essentiels qu'il doit contenir.</p>
+    <form style="display: flex; flex-direction: column; gap: 10px; margin: 2px 0 0">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="site" style="font-size: 14px; font-weight: 600">Votre site web</label>
+        <input id="site" type="url" placeholder="exemple.com" style="height: 52px; border: 1.5px solid #CFCBE0; border-radius: 12px; padding: 0 14px; font: 16px 'DM Sans', sans-serif; box-sizing: border-box; background: #FFFFFF">
+        <label style="display: flex; gap: 10px; align-items: center; font-size: 14px; min-height: 40px"><input type="checkbox" style="width: 20px; height: 20px; margin: 0"> Pas encore de site</label>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="mail" style="font-size: 14px; font-weight: 600">Courriel</label>
+        <input id="mail" type="email" placeholder="vous@exemple.com" style="height: 52px; border: 1.5px solid #CFCBE0; border-radius: 12px; padding: 0 14px; font: 16px 'DM Sans', sans-serif; box-sizing: border-box; background: #FFFFFF">
+      </div>
+      <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: #45454F; margin-top: 4px"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex-shrink: 0"> Je veux aussi recevoir l'infolettre de Magneto (facultatif)</label>
+      <p style="margin: 0; font-size: 12px; line-height: 1.4; color: #55555F">[Mention : usage du courriel + lien vers la politique de confidentialité]</p>
+      <button type="button" style="margin-top: 4px; height: 56px; border: 0; border-radius: 12px; background: #705AF8; color: #FFFFFF; font: 700 17px 'DM Sans', sans-serif; box-shadow: 0 6px 20px rgba(112, 90, 248, 0.35)">Recevoir mes idées</button>
+    </form>
+    <a href="Design-Carte.dc.html" style="align-self: center; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600">Non merci, revenir à la page</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
