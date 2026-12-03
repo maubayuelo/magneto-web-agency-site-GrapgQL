@@ -7,6 +7,7 @@ import { CalendlyButton } from '@/components/atoms/CalendlyButton';
 import {
   BUDGET_CODES,
   BUDGET_KEYS,
+  CONTACT_HONEYPOT,
   INQUIRY_FIELDS,
   INQUIRY_LIMITS,
   NEED_CODES,
@@ -15,11 +16,11 @@ import {
   type InquiryField,
 } from '@/utils/inquiry';
 
-type Values = Record<InquiryField, string> & { company: string };
+type Values = Record<InquiryField, string> & { [CONTACT_HONEYPOT]: string };
 type Status = 'idle' | 'sending' | 'success' | 'failed';
 type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
-const EMPTY: Values = { name: '', email: '', website: '', need: '', message: '', budget: '', company: '' };
+const EMPTY: Values = { name: '', email: '', website: '', need: '', message: '', budget: '', [CONTACT_HONEYPOT]: '' };
 
 // 5d-lite §3: 6-field Project Inquiry form. Validation is shared with /api/contact (utils/inquiry.ts); every
 // message is a dictionary string, never server text. Success only after the server confirms.
@@ -68,7 +69,7 @@ export const ContactForm: React.FC = () => {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...result.value, company: values.company }),
+        body: JSON.stringify({ ...result.value, [CONTACT_HONEYPOT]: values[CONTACT_HONEYPOT] }),
       });
       const body: unknown = await res.json().catch(() => null);
       const data = (body && typeof body === 'object' ? body : {}) as { success?: unknown; fields?: unknown };
@@ -191,7 +192,7 @@ export const ContactForm: React.FC = () => {
 
       {/* Honeypot (§7): off-screen, not announced, not focusable. People never fill it. */}
       <div className="contact-form__hp" aria-hidden="true">
-        <input type="text" name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={update('company')} />
+        <input type="text" name={CONTACT_HONEYPOT} tabIndex={-1} autoComplete="off" value={values[CONTACT_HONEYPOT]} onChange={update(CONTACT_HONEYPOT)} />
       </div>
 
       {status === 'failed' && <SendFailedAlert text={tf.errors.sendFailed} cta={tf.errors.sendFailedCta} />}

@@ -59,7 +59,7 @@ describe('ContactForm copy (AC-4, AC-17)', () => {
     const need = screen.getByRole('combobox', { name: t.needLabel });
     const message = screen.getByRole('textbox', { name: t.messageLabel });
     const budget = screen.getByRole('combobox', { name: t.budgetLabel });
-    const controls = [...container.querySelectorAll('input:not([name="company"]), select, textarea')];
+    const controls = [...container.querySelectorAll('input:not([name="contact_hp"]), select, textarea')];
     expect(controls).toEqual([name, email, website, need, message, budget]);
 
     expect(website).toHaveAccessibleDescription(t.websiteHelp);
@@ -98,7 +98,7 @@ describe('ContactForm copy (AC-4, AC-17)', () => {
 
   it('honeypot: off-screen wrapper hidden from AT, not focusable, no label', () => {
     const { container } = renderForm();
-    const hp = container.querySelector('input[name="company"]')!;
+    const hp = container.querySelector('input[name="contact_hp"]')!;
     expect(hp).toHaveAttribute('tabindex', '-1');
     expect(hp).toHaveAttribute('autocomplete', 'off');
     expect(hp.closest('[aria-hidden="true"]')).toHaveClass('contact-form__hp');
@@ -143,7 +143,7 @@ describe('ContactForm validation (AC-5, AC-12)', () => {
     const [url, init] = fetchSpy.mock.calls[0] as [string, RequestInit];
     expect(url).toBe('/api/contact');
     expect(JSON.parse(String(init.body))).toEqual({
-      name: 'Ana', email: 'ana@example.com', website: 'example.com', need: 'care', message: 'Slow site', budget: 'not-sure', locale: 'fr', company: '',
+      name: 'Ana', email: 'ana@example.com', website: 'example.com', need: 'care', message: 'Slow site', budget: 'not-sure', locale: 'fr', contact_hp: '',
     });
   });
 

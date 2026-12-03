@@ -28,6 +28,9 @@ export const INQUIRY_LIMITS = { name: 200, email: 254, website: 2048, message: 5
 // Same pattern as the previous client check (ContactForm, Phase 4).
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Honeypot field name: not one browser autofill recognizes (was `company`, which autofill could fill silently). */
+export const CONTACT_HONEYPOT = 'contact_hp';
+
 export type InquiryField = 'name' | 'email' | 'website' | 'need' | 'message' | 'budget';
 /** Field order = form order: the first invalid field gets focus. */
 export const INQUIRY_FIELDS: readonly InquiryField[] = ['name', 'email', 'website', 'need', 'message', 'budget'];
@@ -41,7 +44,7 @@ export interface InquiryPayload {
   budget: BudgetCode;
   locale: Locale;
   /** Honeypot (§7): never filled by a person. Not validated here. */
-  company?: string;
+  [CONTACT_HONEYPOT]?: string;
 }
 
 export type InquiryResult = { ok: true; value: InquiryPayload } | { ok: false; fields: InquiryField[] };
@@ -80,7 +83,7 @@ export function validateInquiry(input: unknown): InquiryResult {
       message,
       budget: budget as BudgetCode,
       locale: isLocale(locale) ? locale : DEFAULT_LOCALE,
-      ...(str(raw.company) ? { company: str(raw.company) } : {}),
+      ...(str(raw[CONTACT_HONEYPOT]) ? { [CONTACT_HONEYPOT]: str(raw[CONTACT_HONEYPOT]) } : {}),
     },
   };
 }

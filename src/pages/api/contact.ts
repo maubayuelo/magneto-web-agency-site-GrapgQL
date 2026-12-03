@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
 import { en } from '@/i18n/dictionaries/en';
-import { BUDGET_KEYS, NEED_KEYS, validateInquiry, type InquiryPayload } from '@/utils/inquiry';
+import { BUDGET_KEYS, CONTACT_HONEYPOT, NEED_KEYS, validateInquiry, type InquiryPayload } from '@/utils/inquiry';
 
 // src/types/nodemailer.d.ts declares neither `tls` nor `replyTo`; both are standard nodemailer options.
 type TransportOptions = Parameters<typeof nodemailer.createTransport>[0] & { tls?: { servername: string } };
@@ -105,7 +105,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 
   try {
     const body: unknown = req.body;
-    const honeypot = body && typeof body === 'object' ? (body as Record<string, unknown>).company : undefined;
+    const honeypot = body && typeof body === 'object' ? (body as Record<string, unknown>)[CONTACT_HONEYPOT] : undefined;
     if (typeof honeypot === 'string' && honeypot.trim()) {
       // Silent success: bots get no signal. No PII in the log.
       console.warn('Contact honeypot filled: inquiry dropped');

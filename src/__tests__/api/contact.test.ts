@@ -3,6 +3,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
 import * as contactApi from '../../pages/api/contact';
 import handler from '../../pages/api/contact';
+import { CONTACT_HONEYPOT } from '../../utils/inquiry';
 
 const sendMail = vi.fn();
 vi.mock('nodemailer', () => {
@@ -108,11 +109,17 @@ describe('/api/contact handler', () => {
   });
 
   it('(d) honeypot filled → silent 200, no email', async () => {
-    const res = await call('POST', { ...VALID, company: 'Bot Inc' });
+    const res = await call('POST', { ...VALID, [CONTACT_HONEYPOT]: 'Bot Inc' });
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({ success: true });
     expect(sendMail).not.toHaveBeenCalled();
     expect(nodemailer.createTransport).not.toHaveBeenCalled();
+  });
+
+  it('the old honeypot name is not a honeypot: an autofilled company is ignored, the email is sent', async () => {
+    const res = await call('POST', { ...VALID, company: 'Acme Inc' });
+    expect(res.body).toEqual({ success: true });
+    expect(sendMail).toHaveBeenCalledTimes(1);
   });
 
   it('(e) DISABLE_SMTP=1 → 200 delivered:false, no transport created', async () => {
