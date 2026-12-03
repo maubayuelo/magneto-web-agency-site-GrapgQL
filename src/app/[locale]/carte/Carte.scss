@@ -14,6 +14,14 @@ $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, r
   radial-gradient(90% 60% at 0% 100%, rgba(56, 120, 255, 0.28) 0%, rgba(56, 120, 255, 0) 60%);
 // Muted text on white / #f5f3ff: $gray-90 (6.29 / 5.73) replaces the mockup's #55555f / #45454f.
 
+// Smooth in-page jumps (the #work chip), carte only, and only when the visitor allows motion.
+// Step 9 scrolls to the top with behavior: 'instant' explicitly, so the view switch is never smooth (spec §5.7).
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.carte) {
+    scroll-behavior: smooth;
+  }
+}
+
 @mixin carte-focus {
   &:focus-visible {
     outline: 2px solid $primary-color;
