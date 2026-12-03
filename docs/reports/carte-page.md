@@ -1,6 +1,6 @@
 # Report — /carte (business-card QR page)
 
-- Spec: `docs/specs/carte-page.md` rev 0.5 (Approved) · Copy: `docs/copy/carte-copy-v1.md` v1.4 (pending O-4)
+- Spec: `docs/specs/carte-page.md` rev 0.5 (Approved) · Copy: `docs/copy/carte-copy-v1.md` v1.4 (Approved 2026-12-03, O-4 closed)
 - Branch: `feat/carte-page` (12 commits on `master`, HEAD `5e361e6` + this step)
 - Author: Dev · Date: 2026-12-03
 
@@ -8,8 +8,9 @@
 
 Code-complete. Steps 0–11 are done, and every acceptance check the Dev can run locally passed.
 
-Still open before merge and release:
-- **O-4 (AC-G4, merge blocker):** Mauricio approves the copy.
+O-4 is closed: Mauricio approved copy v1.4 on 2026-12-03, so AC-G4 passed and nothing blocks the merge.
+
+Still open before release:
 - **AC-V3:** Android test (iPhone passed).
 - **AC-GA2:** GA DebugView check.
 - **Preview submit:** one end-to-end submit on the preview, email received.
@@ -41,6 +42,7 @@ Still open before merge and release:
 | typecheck | **passed** | `tsc --noEmit` exit 0. |
 | tests | **passed** | 61 files, 1038 tests. |
 | build | **passed** | Run without `ALLOW_UNTRANSLATED_LOCALES`, with `ENABLED_LOCALES=en,fr,es`. Exit 0, 0 × `invalid JSON (status: 202)`, 0 × ECONNRESET. `/[locale]/carte` prerendered for en/fr/es, `/vcard/[file]` for 3 files, `ƒ /api/carte-request`. Built from the tree committed as `5e361e6`. Step 11 changed only a test file, so the build was not rerun. |
+| AC-G4 copy | **passed** | `grep -n "TODO]"` in the 3 dictionaries: 2 matches, both header comments describing the guard, none in the `carte` namespace. Copy v1.4 approved by Mauricio, 2026-12-03 (O-4 closed). |
 | visual (routes · viewports · locales) | **passed (Dev part)** | `/carte`, `/fr/carte`, `/es/carte` × 375 / 768 / 1440, both views. The rest of the site × 3 widths (AC-E1). Measured in same-origin iframes of exact size, because the Chrome window can't go below 614 px. |
 
 ## Evidence
@@ -149,7 +151,7 @@ All checks ran against `next start -p 3100` (Dev's own PID), with `ENABLED_LOCAL
 
 ## Mauricio's checklist (before merge / release)
 
-- [ ] **O-4 / AC-G4:** approve the FR (and EN/ES) copy in `docs/copy/carte-copy-v1.md` v1.4.
+- [x] **O-4 / AC-G4:** copy v1.4 approved (Mauricio, 2026-12-03).
 - [ ] **AC-V3:** Android (Chrome): the vCard downloads, opens in Contacts and saves. Record whether the photo shows.
 - [ ] **Desktop vCard:** in Chrome, confirm the download bar appears and the file opens in Contacts. In Firefox, record what happens (download, Contacts, or raw text).
 - [ ] **AC-GA2 (preview with GA):** no GA request before "Accept analytics". After accepting, DebugView shows `carte_vcard_tap` (`placement`) and `carte_request_sent` (`has_site`). No email or URL in any parameter.

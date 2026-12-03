@@ -1,6 +1,6 @@
-# /carte — copy v1 (draft for O-4)
+# /carte — copy v1 (approved v1.4)
 
-- **Status:** Draft v1.4, 2026-12-03 (confirm.backAfterSuccess for the post-success back button). v1.3: chips.work becomes a link to the WORK section; the phone row opens a text message. v1.2: Privacy and consent lines are aligned with the approved site copy, FR typography matches the live site, the phone number uses one format, and the newsletter is hidden until phase 5e. Written with Claude, **pending Mauricio's approval** (AC-G4). This file is the source the Dev uses for the `carte.*` dictionary keys. If Mauricio edits copy, he edits this file.
+- **Status:** Approved v1.4, 2026-12-03 (Mauricio; O-4 closed, AC-G4 passed). v1.4: confirm.backAfterSuccess for the post-success back button. v1.3: chips.work becomes a link to the WORK section; the phone row opens a text message. v1.2: Privacy and consent lines are aligned with the approved site copy, FR typography matches the live site, the phone number uses one format, and the newsletter is hidden until phase 5e. Written with Claude, approved by Mauricio. This file is the source the Dev uses for the `carte.*` dictionary keys. If Mauricio edits copy, he edits this file.
 - **Variants:** FR = Québec French (vous) · EN = North American English · ES = neutral Latin American Spanish (tú, like the Magneto ES site).
 - **BUILD / FIX / CARE lines are not here:** they come from the CMS, as on the home page.
 
