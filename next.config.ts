@@ -5,6 +5,13 @@ import type { NextConfig } from "next";
 const NO_INDEX =
   process.env.NO_INDEX === 'true' || process.env.NEXT_PUBLIC_NO_INDEX === 'true';
 
+// Renamed case-study slugs, the same in every language (ADR 0010). Config redirects run before the middleware,
+// so the /fr and /es sources match the public URL. 301 explicitly: `permanent: true` would send 308.
+export const PROJECT_SLUG_REDIRECTS: Record<string, string> = {
+  'fashion-company-ecommerce': 'dangel-wellness',
+};
+const REDIRECT_PREFIXES = ['', '/fr', '/es'];
+
 const nextConfig: NextConfig = {
   // Temporarily ignore ESLint errors during production builds so `next build` can succeed.
   // This is intentional: we'll fix the lint/type errors separately.
@@ -85,6 +92,15 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  async redirects() {
+    return Object.entries(PROJECT_SLUG_REDIRECTS).flatMap(([from, to]) =>
+      REDIRECT_PREFIXES.map((prefix) => ({
+        source: `${prefix}/projects/${from}`,
+        destination: `${prefix}/projects/${to}`,
+        statusCode: 301 as const,
+      })),
+    );
   },
   webpack: (config, { dev }) => {
     if (dev) {

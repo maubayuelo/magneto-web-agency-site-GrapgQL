@@ -66,6 +66,6 @@ describe('validateInquiry', () => {
   });
 
   it('keeps a filled honeypot for the handler', () => {
-    expect(validateInquiry({ ...valid, company: 'Bot Inc' })).toMatchObject({ ok: true, value: { company: 'Bot Inc' } });
+    expect(validateInquiry({ ...valid, contact_hp: 'Bot Inc' })).toMatchObject({ ok: true, value: { contact_hp: 'Bot Inc' } });
   });
 });
