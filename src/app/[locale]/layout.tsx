@@ -10,6 +10,7 @@ import '@/main.scss'; // Import global styles at the root (use alias for consist
 import type { Metadata } from 'next';
 import { Header } from '@/components/organisms';
 import FooterLoader from '@/components/organisms/Footer/FooterLoader';
+import SiteChrome from '@/components/organisms/SiteChrome';
 import EmailCollectorProvider from '@/components/organisms/EmailCollectorProvider';
 import ConsentProvider from '@/components/organisms/ConsentBanner';
 import { SITE_URL, siteName, defaultOgImage, buildCanonical } from '@/utils/seo';
@@ -164,15 +165,18 @@ export default async function RootLayout({
         <ConsentProvider>
         {/* Header: site navigation and branding. This is a shared component used across pages. */}
         <EmailCollectorProvider>
-          <Header
-            className="header"
-            logo="/assets/images/logo-magneto.svg"
-            switcher={
-              enabledLocales.length > 1 ? (
-                <LanguageSwitcher locales={enabledLocales} currentLocale={locale} label={t.header.languageSwitcher} />
-              ) : undefined
-            }
-          />
+          {/* Carte page (/carte, /fr/carte, /es/carte) has its own top bar and footer (carte spec §5.3). */}
+          <SiteChrome>
+            <Header
+              className="header"
+              logo="/assets/images/logo-magneto.svg"
+              switcher={
+                enabledLocales.length > 1 ? (
+                  <LanguageSwitcher locales={enabledLocales} currentLocale={locale} label={t.header.languageSwitcher} />
+                ) : undefined
+              }
+            />
+          </SiteChrome>
 
           {/* The only <main> (design round A1): each route's content, including its final CTA. */}
           <main id="main-content" tabIndex={-1}>
@@ -181,7 +185,9 @@ export default async function RootLayout({
 
           {/* Footer on every route. The final CTA is rendered by each route page (ADR 0006, decision 3); the lead
               magnet is not rendered until its guide is rebuilt (Phase 5a, Part 2 item 2). */}
-          <FooterLoader locale={locale} />
+          <SiteChrome>
+            <FooterLoader locale={locale} />
+          </SiteChrome>
         </EmailCollectorProvider>
         </ConsentProvider>
         </I18nProvider>

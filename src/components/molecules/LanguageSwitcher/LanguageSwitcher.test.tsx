@@ -51,4 +51,35 @@ describe('LanguageSwitcher', () => {
     render(<LanguageSwitcher locales={['en', 'fr']} currentLocale="en" />);
     expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/', '/fr']);
   });
+
+  describe('choiceParam', () => {
+    it('appends ?<param>=<locale> to each link (carte switcher, AC-A2)', () => {
+      vi.mocked(usePathname).mockReturnValue('/fr/carte');
+      render(<LanguageSwitcher locales={['en', 'fr', 'es']} currentLocale="fr" choiceParam="lang" />);
+      expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
+        '/carte?lang=en',
+        '/fr/carte?lang=fr',
+        '/es/carte?lang=es',
+      ]);
+    });
+
+    it('works from the internal /en path too', () => {
+      vi.mocked(usePathname).mockReturnValue('/en/carte');
+      render(<LanguageSwitcher locales={['en', 'fr', 'es']} currentLocale="en" choiceParam="lang" />);
+      expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
+        '/carte?lang=en',
+        '/fr/carte?lang=fr',
+        '/es/carte?lang=es',
+      ]);
+    });
+
+    it('without the prop, the markup is byte-identical to an explicit undefined', () => {
+      const without = render(<LanguageSwitcher locales={['en', 'fr', 'es']} currentLocale="fr" />).container.innerHTML;
+      const withUndef = render(
+        <LanguageSwitcher locales={['en', 'fr', 'es']} currentLocale="fr" choiceParam={undefined} />,
+      ).container.innerHTML;
+      expect(withUndef).toBe(without);
+      expect(without).not.toContain('?');
+    });
+  });
 });

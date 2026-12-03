@@ -10,7 +10,13 @@ const SHORT_NAME: Record<Locale, string> = { en: 'EN', fr: 'FR', es: 'ES' };
 // Each language names itself, so these are not dictionary strings.
 const NATIVE_NAME: Record<Locale, string> = { en: 'English', fr: 'Français', es: 'Español' };
 
-export function LanguageSwitcher({ locales, currentLocale, label = 'Language', className = '' }: LanguageSwitcherProps) {
+export function LanguageSwitcher({
+  locales,
+  currentLocale,
+  label = 'Language',
+  className = '',
+  choiceParam,
+}: LanguageSwitcherProps) {
   const pathname = usePathname() ?? '/';
   if (locales.length < 2) return null;
 
@@ -20,7 +26,7 @@ export function LanguageSwitcher({ locales, currentLocale, label = 'Language', c
         // Plain <a>: changing locale swaps the root layout, so it is a full load anyway.
         <a
           key={locale}
-          href={switchLocalePath(pathname, locale)}
+          href={switchLocalePath(pathname, locale) + (choiceParam ? `?${choiceParam}=${locale}` : '')}
           hrefLang={HTML_LANG[locale]}
           lang={HTML_LANG[locale]}
           aria-label={NATIVE_NAME[locale]}

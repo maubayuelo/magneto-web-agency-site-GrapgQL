@@ -28,4 +28,10 @@ describe('GET /sitemap.xml', () => {
     const xml = await (await GET()).text();
     expect(locs(xml)).toEqual(PAGES.map((p) => buildCanonical(p)));
   });
+
+  it('never lists /carte (noindex QR page, carte spec AC-S2)', async () => {
+    vi.mocked(fetchWPGraphQL).mockResolvedValueOnce({ projects: { nodes: [] } });
+    const xml = await (await GET()).text();
+    expect(xml).not.toContain('carte');
+  });
 });
