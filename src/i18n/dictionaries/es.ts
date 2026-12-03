@@ -300,6 +300,7 @@ export const es: Dictionary = {
       statusBody: 'En iPhone, agrégalo desde la vista previa. En Android, abre el archivo descargado.',
       title: 'Ya que estás aquí: ¿quieres 3 ideas concretas para tu sitio web?',
       back: 'No, gracias, volver a la página',
+      backAfterSuccess: 'Volver a la página',
     },
     form: {
       websiteLabel: 'Tu sitio web',

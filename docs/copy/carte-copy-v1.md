@@ -1,6 +1,6 @@
 # /carte — copy v1 (draft for O-4)
 
-- **Status:** Draft v1.3, 2026-12-03 (chips.work becomes a link to the WORK section; the phone row opens a text message). v1.2: Privacy and consent lines are aligned with the approved site copy, FR typography matches the live site, the phone number uses one format, and the newsletter is hidden until phase 5e. Written with Claude, **pending Mauricio's approval** (AC-G4). This file is the source the Dev uses for the `carte.*` dictionary keys. If Mauricio edits copy, he edits this file.
+- **Status:** Draft v1.4, 2026-12-03 (confirm.backAfterSuccess for the post-success back button). v1.3: chips.work becomes a link to the WORK section; the phone row opens a text message. v1.2: Privacy and consent lines are aligned with the approved site copy, FR typography matches the live site, the phone number uses one format, and the newsletter is hidden until phase 5e. Written with Claude, **pending Mauricio's approval** (AC-G4). This file is the source the Dev uses for the `carte.*` dictionary keys. If Mauricio edits copy, he edits this file.
 - **Variants:** FR = Québec French (vous) · EN = North American English · ES = neutral Latin American Spanish (tú, like the Magneto ES site).
 - **BUILD / FIX / CARE lines are not here:** they come from the CMS, as on the home page.
 
@@ -49,6 +49,7 @@
 | confirm.statusBody | Sur iPhone, ajoutez-le depuis l'aperçu. Sur Android, ouvrez le fichier téléchargé. | On iPhone, add it from the preview. On Android, open the downloaded file. | En iPhone, agrégalo desde la vista previa. En Android, abre el archivo descargado. |
 | confirm.title | Et pendant qu'on y est : 3 idées concrètes pour votre site? | While you're here: want 3 concrete ideas for your website? | Ya que estás aquí: ¿quieres 3 ideas concretas para tu sitio web? |
 | confirm.back | Non merci, revenir à la page | No thanks, back to the page | No, gracias, volver a la página |
+| confirm.backAfterSuccess | Revenir à la page | Back to the page | Volver a la página |
 | form.websiteLabel | Votre site web | Your website | Tu sitio web |
 | form.websitePlaceholder | exemple.com | example.com | ejemplo.com |
 | form.noSiteLabel | Je n'ai pas encore de site | I don't have a website yet | Aún no tengo sitio web |

@@ -301,6 +301,7 @@ export const en = {
       statusBody: 'On iPhone, add it from the preview. On Android, open the downloaded file.',
       title: "While you're here: want 3 concrete ideas for your website?",
       back: 'No thanks, back to the page',
+      backAfterSuccess: 'Back to the page',
     },
     form: {
       websiteLabel: 'Your website',

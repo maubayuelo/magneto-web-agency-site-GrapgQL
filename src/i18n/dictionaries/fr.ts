@@ -298,6 +298,7 @@ export const fr: Dictionary = {
       statusBody: "Sur iPhone, ajoutez-le depuis l'aperçu. Sur Android, ouvrez le fichier téléchargé.",
       title: "Et pendant qu'on y est\u00A0: 3 idées concrètes pour votre site?",
       back: 'Non merci, revenir à la page',
+      backAfterSuccess: 'Revenir à la page',
     },
     form: {
       websiteLabel: 'Votre site web',

@@ -10,6 +10,9 @@ $carte-ring: #8f7dfa;            // portrait ring, decorative (5.53 on $black)
 $carte-on-dark-subtle: #a9a4c4;  // on $black 7.51
 $carte-card-border: #e8e8ee;     // decorative
 $carte-row-rule: rgba(255, 255, 255, 0.14); // decorative
+$carte-check: #a797ff;           // status icon on $black, decorative (text carries the meaning)
+$carte-error: #b42318;           // same as form-field.scss: on white 6.5
+$carte-error-bg: #fef3f2;        // alert background; $carte-error on it 6.0
 $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, rgba(112, 90, 248, 0) 60%),
   radial-gradient(90% 60% at 0% 100%, rgba(56, 120, 255, 0.28) 0%, rgba(56, 120, 255, 0) 60%);
 // Muted text on white / #f5f3ff: $gray-90 (6.29 / 5.73) replaces the mockup's #55555f / #45454f.
@@ -563,6 +566,248 @@ $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, r
 
     &:hover {
       color: $black;
+    }
+
+    @include carte-focus;
+  }
+
+  // Page view wrapper (CarteView): same column as .carte. `hidden` must win over display: flex.
+  &__view {
+    display: flex;
+    flex-direction: column;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // Confirm view (#saved / #ideas)
+  &__confirm {
+    padding: 4px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__status {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px;
+    border-radius: 14px;
+    background: $black;
+    color: $white;
+  }
+
+  &__status-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: $carte-check;
+  }
+
+  &__status-title {
+    margin: 0 0 3px;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  &__status-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: $carte-on-dark;
+  }
+
+  &__confirm &__eyebrow {
+    margin-top: 6px;
+  }
+
+  &__confirm-title {
+    margin: -6px 0 0;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: $font-weight-black;
+    border-radius: 4px;
+    @include carte-focus;
+  }
+
+  &__confirm &__offer-text {
+    font-size: 14px;
+  }
+
+  // Request form
+  &__form {
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    font-size: 14px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  // Border $gray-80 (4.42 on white), not the mockup's #cfcbe0 (1.58): accepted deviation (spec §5.9).
+  &__input {
+    height: 52px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1.5px solid $gray-80;
+    border-radius: 12px;
+    background: $white;
+    color: $black;
+    font-family: inherit;
+    font-size: 16px; // ≥ 16 px: iOS Safari does not zoom on focus
+
+    &::placeholder {
+      color: $gray-80;
+    }
+
+    &:focus {
+      border-color: $primary-color;
+      outline: 2px solid $primary-color;
+      outline-offset: 1px;
+    }
+
+    &[aria-invalid='true'] {
+      border: 2px solid $carte-error;
+    }
+
+    &:disabled {
+      background: $gray-20;
+      color: $gray-70;
+      cursor: not-allowed;
+    }
+  }
+
+  &__check {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    line-height: 1.35;
+    cursor: pointer;
+
+    input {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      flex-shrink: 0;
+      accent-color: $primary-color;
+    }
+  }
+
+  &__hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  &__privacy {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: $gray-90;
+
+    a {
+      color: $carte-accent;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+
+      &:hover {
+        color: $primary-color-dark;
+      }
+
+      @include carte-focus;
+    }
+  }
+
+  &__alert {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid $carte-error;
+    background: $carte-error-bg;
+    color: $carte-error;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  &__submit.btn {
+    margin-top: 4px;
+    min-height: 56px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(112, 90, 248, 0.35);
+
+    &:hover,
+    &:active {
+      background-color: $carte-accent;
+      color: $white;
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: progress;
+    }
+
+    @include carte-focus;
+  }
+
+  &__success {
+    padding: 16px;
+    border-radius: 14px;
+    background: $carte-offer-bg;
+    border: 1px solid $carte-offer-border;
+    @include carte-focus;
+  }
+
+  &__success-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: $font-weight-black;
+  }
+
+  &__success-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-wrap: anywhere; // long email addresses
+  }
+
+  &__back {
+    align-self: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: $carte-accent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      color: $primary-color-dark;
+      text-decoration: underline;
     }
 
     @include carte-focus;

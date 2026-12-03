@@ -26,7 +26,7 @@ export const BUDGET_KEYS = {
 export const INQUIRY_LIMITS = { name: 200, email: 254, website: 2048, message: 5000 } as const;
 
 // Same pattern as the previous client check (ContactForm, Phase 4).
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type InquiryField = 'name' | 'email' | 'website' | 'need' | 'message' | 'budget';
 /** Field order = form order: the first invalid field gets focus. */
