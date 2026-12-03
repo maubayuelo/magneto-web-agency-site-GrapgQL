@@ -6,7 +6,7 @@ export type CarteWorkKey = keyof Dictionary['carte']['work']['lines'];
 export interface CarteProject {
   slug: string;
   title: string;
-  /** EN-original media; its altText is ignored (alt is always t.carte.work.imageAlt — spec deviation). */
+  /** EN-original media; its altText is ignored: the card image is decorative, alt="" (spec deviation). */
   image: WpImage | null;
   /** Key into t.carte.work.lines; null → title only (O-2). */
   lineKey: CarteWorkKey | null;

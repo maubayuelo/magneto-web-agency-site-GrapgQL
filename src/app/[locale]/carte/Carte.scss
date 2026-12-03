@@ -7,6 +7,9 @@ $carte-offer-border: #e4dffd;    // decorative
 $carte-on-dark: #cfcbe3;         // on $black 11.36; on the strongest glow 6.61
 $carte-chip-text: #e6e3f5;       // on the chip (#2e2e2e) 10.78
 $carte-ring: #8f7dfa;            // portrait ring, decorative (5.53 on $black)
+$carte-on-dark-subtle: #a9a4c4;  // on $black 7.51
+$carte-card-border: #e8e8ee;     // decorative
+$carte-row-rule: rgba(255, 255, 255, 0.14); // decorative
 $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, rgba(112, 90, 248, 0) 60%),
   radial-gradient(90% 60% at 0% 100%, rgba(56, 120, 255, 0.28) 0%, rgba(56, 120, 255, 0) 60%);
 // Muted text on white / #f5f3ff: $gray-90 (6.29 / 5.73) replaces the mockup's #55555f / #45454f.
@@ -22,6 +25,8 @@ $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, r
   display: flex;
   flex-direction: column;
   max-width: 480px; // ≥ 481 px: the same column, centred
+  min-height: 100vh;
+  min-height: 100svh; // the footer (margin-top: auto) sits at the bottom of tall windows
   margin: 0 auto;
   color: $black;
   background: $white;
@@ -131,6 +136,11 @@ $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, r
     gap: 8px;
   }
 
+  // The global `ul li` rule (typography.scss) adds a 10 px bottom margin and lg type to list items.
+  &__chips > &__chip {
+    margin: 0;
+  }
+
   &__chip {
     padding: 6px 10px;
     border-radius: 999px;
@@ -231,6 +241,293 @@ $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, r
     &:active {
       color: $primary-color-dark;
       background: none;
+    }
+
+    @include carte-focus;
+  }
+
+  // Shared list reset: the global `ul` padding and `ul li` margin/type don't apply here.
+  &__services,
+  &__work,
+  &__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    > li {
+      margin: 0;
+      font-size: inherit;
+      line-height: inherit;
+      font-weight: inherit;
+    }
+  }
+
+  // WHAT I DO / WORK
+  &__section {
+    margin-top: 44px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__section--work {
+    padding: 0;
+    gap: 14px;
+  }
+
+  &__section-title {
+    margin: 0 0 4px;
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $gray-90;
+  }
+
+  &__services {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__service {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid $carte-card-border;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__service-title {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: $font-weight-black;
+    letter-spacing: 0.04em;
+    color: $carte-accent;
+  }
+
+  &__service-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  &__work-head {
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+
+    .carte__section-title {
+      margin: 0;
+    }
+  }
+
+  &__swipe {
+    font-size: 12px;
+    color: $gray-90;
+  }
+
+  &__work {
+    display: flex;
+    gap: 12px;
+    padding: 4px 20px 6px; // 4 / 6 px keep the card focus ring inside the scroll box
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__work-item {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+  }
+
+  &__work-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: $black;
+    border-radius: 14px;
+
+    &:hover {
+      color: $black;
+
+      .carte__work-title {
+        color: $carte-accent;
+      }
+    }
+
+    @include carte-focus;
+  }
+
+  &__work-image {
+    display: block;
+    width: 280px;
+    height: 175px;
+    box-sizing: border-box;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 14px;
+    border: 1px solid $carte-card-border;
+  }
+
+  &__work-image--empty {
+    background: $carte-offer-bg;
+  }
+
+  &__work-title {
+    margin: 6px 0 0;
+    font-size: 17px;
+    line-height: 1.25;
+    font-weight: $font-weight-black;
+  }
+
+  &__work-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: $gray-90;
+  }
+
+  &__see-all {
+    margin: 0 20px;
+    align-self: flex-start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: $carte-accent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: $primary-color-dark;
+    }
+
+    @include carte-focus;
+  }
+
+  // Closing card
+  &__closing {
+    margin: 36px 12px 0;
+    padding: 24px 20px;
+    border-radius: 18px;
+    background: $black;
+    color: $white;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__closing-title {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: $font-weight-black;
+    color: $white;
+  }
+
+  &__closing-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: $carte-on-dark;
+  }
+
+  &__closing-book.btn {
+    min-height: 52px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+
+    // The global .btn-primary hover is $black: invisible on the dark card.
+    &:hover,
+    &:active {
+      background-color: $carte-accent;
+      color: $white;
+    }
+
+    @include carte-focus;
+  }
+
+  &__rows {
+    margin-top: 4px;
+    border-top: 1px solid $carte-row-rule;
+  }
+
+  &__row {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: $white;
+    font-size: 15px;
+    border-bottom: 1px solid $carte-row-rule;
+
+    &:hover {
+      color: $white;
+      text-decoration: underline;
+    }
+
+    @include carte-focus;
+  }
+
+  &__rows > li:last-child &__row {
+    border-bottom: 0;
+  }
+
+  &__row-action {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: $carte-on-dark-subtle;
+  }
+
+  // Footer
+  &__footer {
+    margin-top: auto;
+    padding: 28px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    font-size: 13px;
+    color: $gray-90;
+
+    > :first-child {
+      margin-right: auto;
+    }
+  }
+
+  // .footer__link: PrivacyChoicesButton's own class (no className prop); restyled here for the light footer.
+  &__footer-link,
+  &__footer .footer__link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: $gray-90;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &:hover {
+      color: $black;
     }
 
     @include carte-focus;
