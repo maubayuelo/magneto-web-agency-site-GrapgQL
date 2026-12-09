@@ -5,10 +5,14 @@ import { wpLocaleVars } from '@/i18n/wp';
 import { mediaOriginalFields, resolveMediaWrapper, type WpMediaNode } from '@/utils/wp-media';
 
 const PROJECT_MEDIA_FIELDS = `sourceUrl altText mediaDetails { sizes { sourceUrl width height name } }`;
+// The hero also reads the file's own width/height (post-launch design 1): next/image reserves its box from them, so a
+// hardcoded ratio shifted the Overview text when the image loaded. FR/ES copies take them from the EN original too.
+const FEATURED_MEDIA_FIELDS = `sourceUrl altText mediaDetails { width height sizes { sourceUrl width height name } }`;
 
 // Single project by slug in one language (ADR 0004, D1: P-B). `project(id, SLUG)` takes no language
 // argument, so the connection's `where: { language, name }` is used; a missing translation gives [].
-// The node selection is identical to GET_PROJECTS (src/data/projects.ts) because page.tsx maps these fields.
+// The node selection matches GET_PROJECTS (src/data/projects.ts) because page.tsx maps these fields, plus the
+// featured image's own mediaDetails width/height (post-launch design 1).
 export const GET_PROJECT_BY_SLUG_QUERY = `
   query GetProjectBySlug($slug: String, $language: String, $mediaOriginal: Boolean!) {
     projects(first: 1, where: { language: $language, name: $slug }) {
@@ -21,6 +25,8 @@ export const GET_PROJECT_BY_SLUG_QUERY = `
           sourceUrl
           altText
           mediaDetails {
+            width
+            height
             sizes {
               sourceUrl
               width
@@ -28,7 +34,7 @@ export const GET_PROJECT_BY_SLUG_QUERY = `
               name
             }
           }
-          ${mediaOriginalFields(PROJECT_MEDIA_FIELDS)}
+          ${mediaOriginalFields(FEATURED_MEDIA_FIELDS)}
         }
       }
       projectsProjectData {
@@ -83,7 +89,8 @@ export interface MediaSize {
 export interface MediaNode {
   sourceUrl: string | null;
   altText: string | null;
-  mediaDetails: { sizes: MediaSize[] | null } | null;
+  /** width/height: the original file's pixels; only the featured image selects them. */
+  mediaDetails: { width?: number | null; height?: number | null; sizes: MediaSize[] | null } | null;
 }
 
 export interface ProjectListItem {

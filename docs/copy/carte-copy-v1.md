@@ -1,6 +1,6 @@
-# /carte — copy v1 (approved v1.4)
+# /carte — copy v1 (approved v1.5)
 
-- **Status:** Approved v1.4, 2026-12-03 (Mauricio; O-4 closed, AC-G4 passed). v1.4: confirm.backAfterSuccess for the post-success back button. v1.3: chips.work becomes a link to the WORK section; the phone row opens a text message. v1.2: Privacy and consent lines are aligned with the approved site copy, FR typography matches the live site, the phone number uses one format, and the newsletter is hidden until phase 5e. Written with Claude, approved by Mauricio. This file is the source the Dev uses for the `carte.*` dictionary keys. If Mauricio edits copy, he edits this file.
+- **Status:** Approved v1.5, 2026-12-09 (Mauricio, post-launch design 1). v1.5: the Shamanicca WORK line puts the own-project wording first; a LinkedIn row joins the closing contact block after email and “Text me” (URL in `CARTE_CONTACT`, same as the site footer). v1.4 (2026-12-03; O-4 closed, AC-G4 passed): confirm.backAfterSuccess for the post-success back button. v1.3: chips.work becomes a link to the WORK section; the phone row opens a text message. v1.2: Privacy and consent lines are aligned with the approved site copy, FR typography matches the live site, the phone number uses one format, and the newsletter is hidden until phase 5e. Written with Claude, approved by Mauricio. This file is the source the Dev uses for the `carte.*` dictionary keys. If Mauricio edits copy, he edits this file.
 - **Variants:** FR = Québec French (vous) · EN = North American English · ES = neutral Latin American Spanish (tú, like the Magneto ES site).
 - **BUILD / FIX / CARE lines are not here:** they come from the CMS, as on the home page.
 
@@ -35,13 +35,15 @@
 | work.imageAlt | Page d'accueil du site {title} | {title} website homepage | Página de inicio del sitio de {title} |
 | work.lines.dangel | Site trilingue pour un professionnel du bien-être à Montréal. | A trilingual website for a Montreal wellness professional. | Sitio trilingüe para un profesional del bienestar en Montreal. |
 | work.lines.trepied | Site pour un studio de production vidéo montréalais. | A website for a Montreal video production studio. | Sitio para un estudio de producción de video en Montreal. |
-| work.lines.shamanicca | Boutique en ligne et blogue · projet de Magneto. | Online store and blog · a Magneto project. | Tienda en línea y blog · proyecto de Magneto. |
+| work.lines.shamanicca | Projet Magneto · boutique en ligne et blogue | Magneto project · online shop and blog | Proyecto de Magneto · tienda en línea y blog |
 | closing.title | Commençons par en parler. | Let's start with a conversation. | Empecemos por conversar. |
 | closing.body | Vous travaillez directement avec moi, de la stratégie jusqu'à la mise en ligne. | You work directly with me, from strategy to launch. | Trabajas directamente conmigo, desde la estrategia hasta el lanzamiento. |
 | closing.bookCall | Réserver un appel | Book a call | Reservar una llamada |
 | closing.emailAction | Écrire | Email | Escribir |
 | closing.phoneDisplay | 514-415-4887 | 514-415-4887 | 514-415-4887 |
 | closing.phoneAction | Texto | Text me | Envíame un mensaje |
+| closing.linkedinLabel (visible row label; opens in a new tab) | LinkedIn | LinkedIn | LinkedIn |
+| closing.linkedinName (accessible name of the LinkedIn row) | Mauricio Bayuelo sur LinkedIn | Mauricio Bayuelo on LinkedIn | Mauricio Bayuelo en LinkedIn |
 | closing.vcardLabel | Enregistrer mon contact | Save my contact | Guardar mi contacto |
 | closing.vcardAction | vCard | vCard | vCard |
 | footer.copyright | © Magneto | © Magneto | © Magneto |

@@ -13,6 +13,16 @@
     margin: 0 auto;
     color: $gray-90;
     //max-width: 1024px;
+
+    // Post-launch design 1: below 1024 the first paragraph's margin collapsed into the image's 15 px, leaving
+    // 16-18 px under the bordered image. The padding stops the collapse: 15 + 10 = 25 px. Desktop keeps its 30 px.
+    @media (max-width: #{$breakpoint-desktop - 1px}) {
+      padding-top: $spacing-10;
+
+      > :first-child {
+        margin-top: 0;
+      }
+    }
   }
 
   &__external-link {

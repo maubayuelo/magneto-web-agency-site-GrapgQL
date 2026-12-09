@@ -36,13 +36,14 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, locale })
             <h2 className="typo-2xl-bold mt-15 typo-center">{project.tagText}</h2>
           )}
 
-          {/* Main Image */}
+          {/* Main Image. The file's own size (from the CMS) sets the reserved box, so nothing shifts when it loads
+              and no aspect ratio is cropped; 1200×600 is only the fallback when the CMS has no dimensions. */}
           <div className="project-detail__image mb-md-responsive mt-15">
             <Image
               src={project.image}
               alt={project.title}
-              width={1200}
-              height={600}
+              width={project.imageWidth || 1200}
+              height={project.imageHeight || 600}
               className="project-detail__main-image"
               priority
             />

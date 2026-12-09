@@ -118,7 +118,7 @@ export default async function CartePage({ params }: CartePageProps) {
                         className="carte__work-image"
                         width={280}
                         height={175}
-                        sizes="280px"
+                        sizes="320px"
                       />
                     ) : (
                       <span className="carte__work-image carte__work-image--empty" aria-hidden="true" />
@@ -154,6 +154,21 @@ export default async function CartePage({ params }: CartePageProps) {
               </a>
             </li>
             <li>
+              {/* Copy v1.5: visible "LinkedIn"; the accessible name contains it (WCAG 2.5.3). Always rendered. */}
+              <a
+                className="carte__row"
+                href={CARTE_CONTACT.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={c.closing.linkedinName}
+              >
+                {c.closing.linkedinLabel}
+                <span className="carte__row-action carte__row-action--icon" aria-hidden="true">
+                  <ExternalIcon />
+                </span>
+              </a>
+            </li>
+            <li>
               <CarteVcardLink className="carte__row" href={vcardPath(locale)} placement="closing">
                 {c.closing.vcardLabel}
                 <span className="carte__row-action">{c.closing.vcardAction}</span>
@@ -180,6 +195,15 @@ function AddPersonIcon() {
       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
       <circle cx="9" cy="7" r="4" />
       <path d="M19 8v6M22 11h-6" />
+    </svg>
+  );
+}
+
+function ExternalIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M7 17L17 7M17 7H7M17 7V17" />
     </svg>
   );
 }

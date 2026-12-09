@@ -371,6 +371,10 @@ $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, r
   }
 
   &__work {
+    // Post-launch design 1: card = viewport − 72 px (capped at 320), so the next card peeks a constant 40 px
+    // (20 padding + card + 12 gap) and no partial text is readable at 360–390.
+    --carte-card: min(320px, calc(100vw - 72px));
+
     display: flex;
     gap: 12px;
     padding: 4px 20px 6px; // 4 / 6 px keep the card focus ring inside the scroll box
@@ -379,14 +383,27 @@ $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, r
     scroll-padding-inline: 20px;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
+    // The 40 px peek still showed a few readable letters ("Shan…"); fade it to 8 % so only the card edge reads.
+    // Fixed to the list box (not the scrolled content): opaque to just past the snapped card's focus ring.
+    $peek-fade: linear-gradient(to right, #000 calc(var(--carte-card) + 24px), rgba(0, 0, 0, 0.08) calc(var(--carte-card) + 36px));
+    -webkit-mask-image: $peek-fade;
+    mask-image: $peek-fade;
 
     &::-webkit-scrollbar {
       display: none;
     }
+
+    // Trailing spacer: lets the last card scroll far enough to snap to the left edge. 100% = the list's content box
+    // (viewport − 40); after the last card's gap it leaves exactly room for card + this spacer + 20 px padding.
+    &::after {
+      content: '';
+      flex: 0 0 calc(100% - var(--carte-card) - 12px);
+    }
   }
 
   &__work-item {
-    flex: 0 0 280px;
+    flex: 0 0 var(--carte-card);
+    min-width: 0;
     scroll-snap-align: start;
   }
 
@@ -410,8 +427,9 @@ $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, r
 
   &__work-image {
     display: block;
-    width: 280px;
-    height: 175px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 280 / 175; // the 280×175 frame of v1.4, now scaled with the card
     box-sizing: border-box;
     object-fit: cover;
     object-position: top;
@@ -531,6 +549,10 @@ $carte-glow: radial-gradient(120% 80% at 100% 0%, rgba(112, 90, 248, 0.45) 0%, r
     flex-shrink: 0;
     font-size: 13px;
     color: $carte-on-dark-subtle;
+  }
+
+  &__row-action--icon {
+    display: inline-flex;
   }
 
   // Footer

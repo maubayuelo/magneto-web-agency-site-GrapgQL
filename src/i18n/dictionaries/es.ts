@@ -279,7 +279,7 @@ export const es: Dictionary = {
       lines: {
         dangel: 'Sitio trilingüe para un profesional del bienestar en Montreal.',
         trepied: 'Sitio para un estudio de producción de video en Montreal.',
-        shamanicca: 'Tienda en línea y blog · proyecto de Magneto.',
+        shamanicca: 'Proyecto de Magneto · tienda en línea y blog',
       },
     },
     closing: {
@@ -289,6 +289,8 @@ export const es: Dictionary = {
       emailAction: 'Escribir',
       phoneDisplay: '514-415-4887',
       phoneAction: 'Envíame un mensaje',
+      linkedinLabel: 'LinkedIn',
+      linkedinName: 'Mauricio Bayuelo en LinkedIn',
       vcardLabel: 'Guardar mi contacto',
       vcardAction: 'vCard',
     },

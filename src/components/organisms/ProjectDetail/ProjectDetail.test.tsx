@@ -39,3 +39,21 @@ describe('ProjectDetail check icon (A3)', () => {
     expect(icon).toHaveAttribute('alt', '');
   });
 });
+
+describe('ProjectDetail hero size (post-launch design 1)', () => {
+  const hero = (container: HTMLElement) => container.querySelector('.project-detail__header img.project-detail__main-image')!;
+
+  it("reserves the file's own size from the CMS, so a 3:2 image is not laid out as 2:1", () => {
+    const { container } = render(
+      <ProjectDetail project={{ ...project([]), imageWidth: 1280, imageHeight: 853 }} locale="en" />,
+    );
+    expect(hero(container)).toHaveAttribute('width', '1280');
+    expect(hero(container)).toHaveAttribute('height', '853');
+  });
+
+  it('falls back to 1200×600 when the CMS has no dimensions', () => {
+    const { container } = render(<ProjectDetail project={project([])} locale="en" />);
+    expect(hero(container)).toHaveAttribute('width', '1200');
+    expect(hero(container)).toHaveAttribute('height', '600');
+  });
+});

@@ -280,7 +280,7 @@ export const en = {
       lines: {
         dangel: 'A trilingual website for a Montreal wellness professional.',
         trepied: 'A website for a Montreal video production studio.',
-        shamanicca: 'Online store and blog · a Magneto project.',
+        shamanicca: 'Magneto project · online shop and blog',
       },
     },
     closing: {
@@ -290,6 +290,8 @@ export const en = {
       emailAction: 'Email',
       phoneDisplay: '514-415-4887',
       phoneAction: 'Text me',
+      linkedinLabel: 'LinkedIn',
+      linkedinName: 'Mauricio Bayuelo on LinkedIn',
       vcardLabel: 'Save my contact',
       vcardAction: 'vCard',
     },
