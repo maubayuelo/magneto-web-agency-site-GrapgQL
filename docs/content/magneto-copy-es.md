@@ -1038,7 +1038,7 @@ El sitio web utiliza:
 
 - **tecnologías necesarias** para las funciones básicas del sitio, su seguridad y la conservación de tu elección de privacidad;
 - **almacenamiento de sesión de los parámetros de campaña:** si llegas mediante un enlace con parámetros de campaña (parámetros UTM), tu navegador los conserva hasta que cierras la pestaña, para que Magneto sepa qué enlace o campaña llevó a una solicitud;
-- **Google Analytics**, una herramienta de analítica opcional que usa cookies para comprender cómo usan el sitio los visitantes (páginas visitadas, ubicación aproximada, dispositivo y navegador). Está desactivada por defecto y solo se carga si seleccionas **«Aceptar la analítica»** en el banner de privacidad. Los datos de analítica se conservan hasta 14 meses después de tu última actividad. Google Signals no está activado.
+- **Google Analytics**, una herramienta de analítica opcional que usa cookies para comprender cómo usan el sitio los visitantes (páginas visitadas, ubicación aproximada, dispositivo y navegador). Está desactivada por defecto y solo se carga si seleccionas **«Aceptar»** en el banner de privacidad. Los datos de analítica se conservan hasta 14 meses después de tu última actividad. Google Signals no está activado.
 
 Puedes rechazar la analítica sin perder el acceso al sitio web y cambiar tu elección en cualquier momento mediante el enlace **«Opciones de privacidad»** del pie de página.
 
@@ -1125,7 +1125,7 @@ Si Magneto añade herramientas de analítica, estarán desactivadas por defecto,
 
 Las tecnologías necesarias ayudan a que este sitio funcione. Con tu permiso, Magneto también puede utilizar herramientas de analítica para comprender cómo se usa el sitio y mejorar la experiencia. Puedes aceptar o rechazar la analítica no esencial.
 
-**Botones:** Aceptar la analítica · Rechazar lo no esencial · Política de privacidad
+**Botones:** Aceptar · Rechazar · Política de privacidad
 
 **Enlace permanente del pie de página:** Opciones de privacidad
 

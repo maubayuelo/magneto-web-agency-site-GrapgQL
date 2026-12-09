@@ -49,8 +49,8 @@ export const es: Dictionary = {
   consent: {
     privacyChoices: 'Opciones de privacidad',
     body: 'Las tecnologías necesarias ayudan a que este sitio funcione. Con tu permiso, Magneto también puede utilizar herramientas de analítica para comprender cómo se usa el sitio y mejorar la experiencia. Puedes aceptar o rechazar la analítica no esencial.',
-    accept: 'Aceptar la analítica',
-    reject: 'Rechazar lo no esencial',
+    accept: 'Aceptar',
+    reject: 'Rechazar',
   },
   testimonials: {
     title: 'Opinión de clientes',

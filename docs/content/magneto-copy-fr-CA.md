@@ -1035,7 +1035,7 @@ Le site web utilise :
 
 - des **technologies nécessaires** aux fonctions de base du site, à sa sécurité et à la conservation de votre choix de confidentialité;
 - le **stockage de session des paramètres de campagne** : si vous arrivez par un lien comportant des paramètres de campagne (paramètres UTM), votre navigateur les conserve jusqu'à la fermeture de l'onglet, afin que Magneto sache quel lien ou quelle campagne a mené à une demande;
-- **Google Analytics**, un outil d'analyse facultatif qui utilise des témoins pour comprendre comment les visiteurs utilisent le site (pages consultées, emplacement approximatif, appareil et navigateur). Il est désactivé par défaut et ne se charge que si vous sélectionnez **« Accepter les outils d'analyse »** dans la bannière de confidentialité. Les données d'analyse sont conservées jusqu'à 14 mois après votre dernière activité. Les signaux Google ne sont pas activés.
+- **Google Analytics**, un outil d'analyse facultatif qui utilise des témoins pour comprendre comment les visiteurs utilisent le site (pages consultées, emplacement approximatif, appareil et navigateur). Il est désactivé par défaut et ne se charge que si vous sélectionnez **« Accepter »** dans la bannière de confidentialité. Les données d'analyse sont conservées jusqu'à 14 mois après votre dernière activité. Les signaux Google ne sont pas activés.
 
 Vous pouvez refuser les outils d'analyse sans perdre l'accès au site web et modifier votre choix en tout temps au moyen du lien **« Choix de confidentialité »** dans le pied de page.
 
@@ -1128,7 +1128,7 @@ Si Magneto ajoute des outils d'analyse, ils seront désactivés par défaut, ne 
 
 Les technologies nécessaires contribuent au fonctionnement de ce site. Avec votre autorisation, Magneto peut aussi utiliser des outils d'analyse pour comprendre comment le site est utilisé et améliorer l'expérience. Vous pouvez accepter ou refuser les outils d'analyse non essentiels.
 
-**Boutons : Accepter les outils d'analyse · Refuser les outils non essentiels · Politique de confidentialité**
+**Boutons : Accepter · Refuser · Politique de confidentialité**
 
 **Lien permanent du pied de page : Choix de confidentialité**
 
@@ -1175,7 +1175,7 @@ Envoyé par courriel. L'abonnement à l'infolettre est facultatif.
 - [ ]  Politique §5 — tester en production la désactivation par défaut des outils d'analyse non essentiels, leur activation uniquement après acceptation, le refus sans perte d'accès et la réouverture effective du choix au moyen du lien « Choix de confidentialité » dans le pied de page. Harmoniser les formulations prospectives dans l'EN puis le FR selon les faits vérifiés.
 - [ ]  Politique §7 — examiner avec le propriétaire (et idéalement un professionnel compétent en confidentialité) le libellé prospectif sur le calendrier interne de conservation. Créer et maintenir ce document opérationnel après lancement, conformément à la source actuelle; ne pas inventer de délais publics. Tout changement substantiel commence par l'EN.
 - [ ]  Politique §§2 et 4 / modal — vérifier si les réponses sont collectées et/ou conservées par le site, Calendly ou un autre fournisseur, comment elles sont associées à la bonne réservation et où le courriel est saisi. Adapter l'EN puis le FR si A2/B2 transmet les réponses à Calendly ou si A collecte le courriel avant Calendly; ne sélectionner qu'une seule mention A1/A2/B1/B2 réellement exacte.
-- [ ]  Politique / bannière — garder « Choix de confidentialité » identique dans le bandeau et le lien permanent du pied de page; garder « Accepter les outils d'analyse » identique dans le texte de §5 et le bouton. Vérifier que les boutons, liens et préférences fonctionnent réellement, sur ordinateur et mobile, avant publication.
+- [ ]  Politique / bannière — garder « Choix de confidentialité » identique dans le bandeau et le lien permanent du pied de page; garder « Accepter » identique dans le texte de §5 et le bouton. Vérifier que les boutons, liens et préférences fonctionnent réellement, sur ordinateur et mobile, avant publication.
 - [ ]  Consentement — l'envoi du formulaire et la réservation Calendly ne doivent pas inscrire automatiquement aux courriels promotionnels. La case facultative pour l'infolettre/guide reste masquée et décochée par défaut jusqu'à activation, avec consentement marketing séparé et désabonnement vérifié.
 - [ ]  Politique / accès — vérifier que la page est accessible depuis le pied de page, Contact, le modal et le bandeau. Contrôler les pratiques réelles de confidentialité : accès habituel, sécurité, conservation/suppression/anonymisation, demandes de droits et plaintes, ainsi que les obligations québécoises/canadiennes applicables au moment de la publication. Cette adaptation éditoriale ne constitue pas un avis juridique ni une certification de conformité.
 - [ ]  Modal appel-conseil — vérifier la transmission et le préremplissage de l'adresse courriel dans la vraie interface Calendly; choisir A seulement si cette fonction marche de manière fiable. Sinon choisir B. Ne jamais demander le courriel deux fois.

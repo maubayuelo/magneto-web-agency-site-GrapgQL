@@ -2,7 +2,7 @@
   "source": {
     "file": "docs/content/magneto-copy-en.md",
     "commit": "export 2026-11-17",
-    "sha256": "364f661f14a1913d6f653467d0d0843d98e15ad04d954d818ff67aa0377606f5"
+    "sha256": "0ffc228753ef4e5c94ed1e6815f157cef269d3e86ec6b9a670aca22f32fed8cf"
   },
   "spec": "docs/specs/phase-5c-loader.md rev 2 + docs/specs/phase-5b-services-packages-seo.md rev 9 §5.4 override",
   "format": "fields[].value is the raw ACF value; repeater rows are keyed by sub-field key; subfields maps sub-field key → GraphQL name (\"[]\" = GraphQL list).",
