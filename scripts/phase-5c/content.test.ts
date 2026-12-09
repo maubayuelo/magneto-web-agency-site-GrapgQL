@@ -18,9 +18,9 @@ const CONTENT: Record<Lang, Content> = { en: EN as Content, fr: FR as Content, e
 // label names the export, not a commit hash; the sha256 is the pin.
 const EXPORT_LABEL = 'export 2026-11-17';
 const PINS: Record<Lang, { file: string; sha256: string }> = {
-  en: { file: 'docs/content/magneto-copy-en.md', sha256: '364f661f14a1913d6f653467d0d0843d98e15ad04d954d818ff67aa0377606f5' },
-  fr: { file: 'docs/content/magneto-copy-fr-CA.md', sha256: 'b79f5ff7268d0c7d69ff4c15de35dc51d4b5f1c92e22a6a74d2b490c2d5a516b' },
-  es: { file: 'docs/content/magneto-copy-es.md', sha256: '737b0084acce6ad603a2f3108944022485cb5670f22597ed08a45484ba24bdb6' },
+  en: { file: 'docs/content/magneto-copy-en.md', sha256: '0ffc228753ef4e5c94ed1e6815f157cef269d3e86ec6b9a670aca22f32fed8cf' },
+  fr: { file: 'docs/content/magneto-copy-fr-CA.md', sha256: '167673778c6e1e6551b895f7497bcf908d35a7cbeb9b34ec6fce9006e1148b3a' },
+  es: { file: 'docs/content/magneto-copy-es.md', sha256: 'd96864724c3ff524aaf04897fe3f59e16c203c9add01aaa565122e05b35f6abd' },
 };
 const MAIN_CTA: Record<Lang, string> = {
   en: 'Book a Free Strategy Call',

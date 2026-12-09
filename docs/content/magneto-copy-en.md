@@ -844,7 +844,7 @@ The website uses:
 
 - **Necessary technologies**, required for basic functions, security and remembering your privacy choice.
 - **Session storage of campaign parameters:** if you arrive through a link with campaign tags (UTM parameters), your browser keeps them until you close the tab, so Magneto can tell which link or campaign led to an inquiry.
-- **Google Analytics**, an optional tool that uses cookies to understand how visitors use the website (pages viewed, approximate location, device and browser). It is off by default and loads only if you select **Accept analytics** in the privacy banner. Analytics data is kept for up to 14 months after your last activity. Google signals is not enabled.
+- **Google Analytics**, an optional tool that uses cookies to understand how visitors use the website (pages viewed, approximate location, device and browser). It is off by default and loads only if you select **Accept** in the privacy banner. Analytics data is kept for up to 14 months after your last activity. Google signals is not enabled.
 
 You can reject analytics without losing access to the website and change your choice at any time through the **Privacy choices** link in the footer.
 
@@ -931,7 +931,7 @@ If Magneto adds analytics, they will be off by default, load only with your cons
 
 **Body:** Necessary technologies help this website function. With your permission, Magneto may also use analytics to understand how the site is used and improve the experience. You can accept or reject non-essential analytics.
 
-**Buttons:** Accept analytics · Reject non-essential · Privacy Policy
+**Buttons:** Accept · Reject · Privacy Policy
 
 #### Project Inquiry privacy line
 

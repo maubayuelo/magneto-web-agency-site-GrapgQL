@@ -147,14 +147,14 @@ describe('first visit (AC-2)', () => {
   it('renders the banner before the page in DOM order, with identical button classes (D-F5)', async () => {
     const { container } = await mount();
     expect(container.firstElementChild?.classList.contains('consent-banner')).toBe(true);
-    const accept = screen.getByRole('button', { name: 'Accept analytics' });
-    const reject = screen.getByRole('button', { name: 'Reject non-essential' });
+    const accept = screen.getByRole('button', { name: 'Accept' });
+    const reject = screen.getByRole('button', { name: 'Reject' });
     expect(accept.className).toBe(reject.className);
   });
 
   it('Accept stores granted, loads once, hides; a remount restores without a banner', async () => {
     const view = await mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Accept analytics' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
     await flush();
     expect(banner()).toBeNull();
     expect(JSON.parse(localStorage.getItem(CONSENT_KEY)!)).toMatchObject({ v: 1, analytics: 'granted' });
@@ -175,7 +175,7 @@ describe('first visit (AC-2)', () => {
     await mount();
     expect(document.documentElement.style.scrollPaddingBottom).toMatch(/^\d+px$/);
     expect(document.body.style.paddingBottom).not.toBe('7px');
-    fireEvent.click(screen.getByRole('button', { name: 'Reject non-essential' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reject' }));
     await flush();
     expect(document.documentElement.style.scrollPaddingBottom).toBe('');
     expect(document.body.style.paddingBottom).toBe('7px');
@@ -184,7 +184,7 @@ describe('first visit (AC-2)', () => {
 
   it('Reject stores denied and loads nothing, including after a remount', async () => {
     const view = await mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Reject non-essential' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reject' }));
     await flush();
     expect(banner()).toBeNull();
     expect(JSON.parse(localStorage.getItem(CONSENT_KEY)!)).toMatchObject({ v: 1, analytics: 'denied' });
@@ -220,7 +220,7 @@ describe('first visit (AC-2)', () => {
     });
     await mount();
     expect(banner()).not.toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Accept analytics' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
     await flush();
     expect(banner()).toBeNull();
     expect(loader.calls).toBe(1);
@@ -251,7 +251,7 @@ describe('reopen + withdraw (AC-3, AC-8 harness)', () => {
 
   it('Escape outside the reopened banner is not intercepted', async () => {
     await mount(); // first show
-    const accept = screen.getByRole('button', { name: 'Accept analytics' });
+    const accept = screen.getByRole('button', { name: 'Accept' });
     accept.focus();
     fireEvent.keyDown(accept, { key: 'Escape' });
     await flush();
@@ -260,7 +260,7 @@ describe('reopen + withdraw (AC-3, AC-8 harness)', () => {
 
   it('Accept → reopen → Reject withdraws: opt-out, no gtag, GA cookies gone, focus back on the control', async () => {
     await mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Accept analytics' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
     await flush();
     await resolveScript();
     document.cookie = '_ga=GA1.1.1; path=/';
@@ -269,7 +269,7 @@ describe('reopen + withdraw (AC-3, AC-8 harness)', () => {
     const control = screen.getByRole('button', { name: 'Privacy choices' });
     fireEvent.click(control);
     await flush();
-    const reject = screen.getByRole('button', { name: 'Reject non-essential' });
+    const reject = screen.getByRole('button', { name: 'Reject' });
     reject.focus();
     fireEvent.click(reject);
     await flush();
@@ -283,7 +283,7 @@ describe('reopen + withdraw (AC-3, AC-8 harness)', () => {
     // re-Accept: one script request in total, re-initialized once
     fireEvent.click(control);
     await flush();
-    fireEvent.click(screen.getByRole('button', { name: 'Accept analytics' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
     await flush();
     expect(window[FLAG]).toBe(false);
     expect(commands().filter((c) => c[0] === 'config')).toHaveLength(2);
@@ -291,11 +291,11 @@ describe('reopen + withdraw (AC-3, AC-8 harness)', () => {
 
   it('Accept → reopen → Reject while the script is still loading: delayed success stays disabled', async () => {
     await mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Accept analytics' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' }));
     await flush();
     fireEvent.click(screen.getByRole('button', { name: 'Privacy choices' }));
     await flush();
-    fireEvent.click(screen.getByRole('button', { name: 'Reject non-essential' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reject' }));
     await flush();
     await resolveScript();
     expect(window[FLAG]).toBe(true);
@@ -309,7 +309,7 @@ describe('focus restoration (§5)', () => {
     await mount();
     const pageButton = screen.getByRole('button', { name: 'Page button' });
     pageButton.focus();
-    const accept = screen.getByRole('button', { name: 'Accept analytics' });
+    const accept = screen.getByRole('button', { name: 'Accept' });
     accept.focus();
     fireEvent.click(accept);
     await flush();
@@ -321,7 +321,7 @@ describe('focus restoration (§5)', () => {
     const pageButton = screen.getByRole('button', { name: 'Page button' });
     pageButton.focus();
     pageButton.remove();
-    const reject = screen.getByRole('button', { name: 'Reject non-essential' });
+    const reject = screen.getByRole('button', { name: 'Reject' });
     reject.focus();
     fireEvent.click(reject);
     await flush();
@@ -330,7 +330,7 @@ describe('focus restoration (§5)', () => {
 
   it('first show: no header → the main container, never body', async () => {
     await mount({ withHeader: false });
-    const reject = screen.getByRole('button', { name: 'Reject non-essential' });
+    const reject = screen.getByRole('button', { name: 'Reject' });
     reject.focus();
     fireEvent.click(reject);
     await flush();
@@ -341,7 +341,7 @@ describe('focus restoration (§5)', () => {
     await mount();
     const pageButton = screen.getByRole('button', { name: 'Page button' });
     pageButton.focus();
-    fireEvent.click(screen.getByRole('button', { name: 'Accept analytics' })); // mouse click, focus not in banner
+    fireEvent.click(screen.getByRole('button', { name: 'Accept' })); // mouse click, focus not in banner
     await flush();
     expect(document.activeElement).toBe(pageButton);
   });
@@ -353,7 +353,7 @@ describe('focus restoration (§5)', () => {
     fireEvent.click(control);
     await flush();
     control.remove();
-    const accept = screen.getByRole('button', { name: 'Accept analytics' });
+    const accept = screen.getByRole('button', { name: 'Accept' });
     accept.focus();
     fireEvent.click(accept);
     await flush();
@@ -363,7 +363,7 @@ describe('focus restoration (§5)', () => {
 
   it('never steals focus from an open booking dialog', async () => {
     await mount();
-    const accept = screen.getByRole('button', { name: 'Accept analytics' });
+    const accept = screen.getByRole('button', { name: 'Accept' });
     accept.focus();
     const dialog = document.createElement('dialog');
     dialog.setAttribute('open', '');

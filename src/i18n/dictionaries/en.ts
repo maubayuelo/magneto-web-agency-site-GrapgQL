@@ -48,8 +48,8 @@ export const en = {
   consent: {
     privacyChoices: 'Privacy choices',
     body: 'Necessary technologies help this website function. With your permission, Magneto may also use analytics to understand how the site is used and improve the experience. You can accept or reject non-essential analytics.',
-    accept: 'Accept analytics',
-    reject: 'Reject non-essential',
+    accept: 'Accept',
+    reject: 'Reject',
   },
   testimonials: {
     title: 'Client feedback',
