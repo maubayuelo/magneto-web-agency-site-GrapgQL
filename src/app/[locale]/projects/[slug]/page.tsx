@@ -53,6 +53,8 @@ export default async function ProjectPage({ params }: PageProps) {
     description: acf?.projectDescription || "",
     projectUrl: acf?.projectUrl || "",
     image: project.featuredImage?.node?.sourceUrl || "",
+    imageWidth: project.featuredImage?.node?.mediaDetails?.width || undefined,
+    imageHeight: project.featuredImage?.node?.mediaDetails?.height || undefined,
     gallery: images.map((img) => ({
       image: img.image?.node?.sourceUrl ?? null,
       footNote: img.footNote ?? "",

@@ -263,8 +263,13 @@ export function ConsentProvider({ children }: ConsentProviderProps) {
             <h2 id={headingId} ref={headingRef} tabIndex={-1} className="consent-banner__title typo-lg-bold">
               {t.consent.privacyChoices}
             </h2>
-            <p id={bodyId} className="consent-banner__body typo-md-medium">
-              {t.consent.body}
+            {/* Post-launch design 1: the policy link ends the body text (no separate column). The description id
+                stays on the copy alone, so the region's accessible description is unchanged. */}
+            <p className="consent-banner__body typo-md-medium">
+              <span id={bodyId}>{t.consent.body}</span>{' '}
+              <a href={localizePath('/privacy-policy', locale)} className="consent-banner__link">
+                {t.common.privacyPolicy}
+              </a>
             </p>
           </div>
           <div className="consent-banner__actions">
@@ -276,9 +281,6 @@ export function ConsentProvider({ children }: ConsentProviderProps) {
             <button type="button" className={BUTTON_CLASS} onClick={() => choose('denied')}>
               {t.consent.reject}
             </button>
-            <a href={localizePath('/privacy-policy', locale)} className="consent-banner__link typo-md-medium">
-              {t.common.privacyPolicy}
-            </a>
           </div>
         </section>
       ) : null}

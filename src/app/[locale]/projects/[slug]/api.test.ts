@@ -49,6 +49,9 @@ describe('getProjectBySlug', () => {
     expect(query).toContain('projects(first: 1, where: { language: $language, name: $slug })');
     expect(query).not.toContain('idType: SLUG');
     expect(query).toContain('translations @include(if: $mediaOriginal)');
+    // Post-launch design 1: the hero's own size, also from the EN original's translation selection.
+    expect(query).toMatch(/featuredImage \{\s*node \{\s*sourceUrl\s*altText\s*mediaDetails \{\s*width\s*height\s*sizes/);
+    expect(query).toContain('languageCode sourceUrl altText mediaDetails { width height sizes');
     expect(variables).toEqual({ slug: 'vars-fr', language: 'fr', mediaOriginal: true });
   });
 

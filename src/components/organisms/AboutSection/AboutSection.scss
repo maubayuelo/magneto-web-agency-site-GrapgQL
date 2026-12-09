@@ -1,9 +1,12 @@
 // AboutSection component styles
 
 @import "../../../styles/variables";
+@import "../../../styles/mixins";
 
-// M2 (design round PR 3): the H2 sits on top at full width at every width, and the body (typo-xl-medium) is a
-// smaller, 70ch, left-aligned paragraph under it. `.main.about-section`: `.main` is a flex row (globals.scss).
+// M2 (design round PR 3): the H2 sits on top at full width, and the body (typo-xl-medium) is a smaller, 70ch,
+// left-aligned paragraph under it. `.main.about-section`: `.main` is a flex row (globals.scss).
+// Post-launch design 1 supersedes M2 at ≥ 1024 only: H2 in a narrow left column, body in the right column, both
+// top-aligned. Below 1024 M2 still applies.
 .main.about-section {
     align-self: stretch;
     justify-content: flex-start;
@@ -28,5 +31,22 @@
     .about-content__body {
         max-width: 70ch;
         text-align: left;
+    }
+
+    @include media-desktop-up {
+        display: grid;
+        grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+        align-items: start;
+        column-gap: $spacing-45;
+
+        // A title-only or body-only section keeps the full width.
+        > :only-child {
+            grid-column: 1 / -1;
+        }
+
+        // The body's first paragraph keeps no top margin, so its first line sits level with the H2's top.
+        .about-content__body > :first-child {
+            margin-top: 0;
+        }
     }
 }

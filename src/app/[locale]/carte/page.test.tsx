@@ -129,18 +129,26 @@ describe('Carte page: below the fold (WHAT I DO, WORK, closing card, footer)', (
     expect(rows.map((a) => a.getAttribute('href'))).toEqual([
       'mailto:contact@magnetomarketing.co',
       'sms:+15144154887',
+      'https://www.linkedin.com/in/maubayuelo/',
       `/vcard/mauricio-bayuelo-${locale}.vcf`,
     ]);
     expect(rows[1]).toHaveTextContent(c.closing.phoneDisplay);
     expect(rows[1]).toHaveTextContent(c.closing.phoneAction);
     expect(container.querySelector('a[href^="tel:"]')).toBeNull();
+    // LinkedIn row (copy v1.5): constant URL, always rendered, new tab; visible "LinkedIn" inside the accessible name.
+    const linkedin = screen.getByRole('link', { name: c.closing.linkedinName });
+    expect(linkedin).toBe(rows[2]);
+    expect(linkedin).toHaveTextContent(c.closing.linkedinLabel);
+    expect(c.closing.linkedinName).toContain(c.closing.linkedinLabel);
+    expect(linkedin).toHaveAttribute('target', '_blank');
+    expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
 
     // Hero chip 2 links to the WORK section (copy v1.3).
     const chipLink = screen.getByRole('link', { name: c.chips.work });
     expect(chipLink).toHaveAttribute('href', '#work');
     expect(chipLink.closest('ul')).toHaveClass('carte__chips');
     expect(container.querySelector('#work')).toBe(list.closest('section'));
-    expect(rows[2]).not.toHaveAttribute('download');
+    expect(rows[3]).not.toHaveAttribute('download');
     expect(screen.getAllByRole('button', { name: c.bookCall })).toHaveLength(2);
 
     // Footer: no Privacy choices without GA.

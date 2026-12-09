@@ -12,6 +12,9 @@ export interface ProjectData {
   tagText?: string;
   description: string;
   image: string;
+  /** The hero file's own pixels (CMS mediaDetails); absent → ProjectDetail falls back to 1200×600. */
+  imageWidth?: number;
+  imageHeight?: number;
   gallery?: ProjectGalleryItem[];
   projectUrl?: string;
   challenges?: string[];

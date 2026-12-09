@@ -277,7 +277,7 @@ export const fr: Dictionary = {
       lines: {
         dangel: 'Site trilingue pour un professionnel du bien-être à Montréal.',
         trepied: 'Site pour un studio de production vidéo montréalais.',
-        shamanicca: 'Boutique en ligne et blogue · projet de Magneto.',
+        shamanicca: 'Projet Magneto · boutique en ligne et blogue',
       },
     },
     closing: {
@@ -287,6 +287,8 @@ export const fr: Dictionary = {
       emailAction: 'Écrire',
       phoneDisplay: '514-415-4887',
       phoneAction: 'Texto',
+      linkedinLabel: 'LinkedIn',
+      linkedinName: 'Mauricio Bayuelo sur LinkedIn',
       vcardLabel: 'Enregistrer mon contact',
       vcardAction: 'vCard',
     },
